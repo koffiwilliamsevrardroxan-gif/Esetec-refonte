@@ -655,6 +655,23 @@ td.a-completer{display:table-cell}
 .e-reponse{flex:1 1 260px;margin:0;padding:12px 16px;border-radius:12px;background:#F4F7FE;font-weight:600;color:var(--texte-doux,#5B6478)}
 .e-reponse.ok{background:#E8F6EE;color:#1E7A46}.e-reponse.non{background:#FDECEC;color:#A12A2A}
 @media (max-width:900px){.zones{grid-template-columns:1fr}.tete-prepa{flex-direction:column;align-items:flex-start}.panneau-prepa{padding:24px}}
+.panneau-prepa:not([hidden]){display:grid;grid-template-columns:340px 1fr;gap:32px;align-items:start}
+.photo-prepa{margin:0;position:relative;border-radius:18px;border:6px solid #fff;box-shadow:0 18px 40px rgba(15,40,90,.16);aspect-ratio:4/5;overflow:hidden}
+.photo-prepa img{width:100%;height:100%;object-fit:cover}
+.photo-prepa::before,.photo-prepa::after{content:"";position:absolute;width:34px;height:34px;z-index:2;transition:.4s}
+.photo-prepa::before{top:10px;left:10px;border-top:2px solid var(--or);border-left:2px solid var(--or);border-radius:6px 0 0 0}
+.photo-prepa::after{bottom:10px;right:10px;border-bottom:2px solid var(--or);border-right:2px solid var(--or);border-radius:0 0 6px 0}
+.photo-prepa:hover::before,.photo-prepa:hover::after{width:60px;height:60px}
+.panneau-prepa .zones{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+.documents{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:28px}
+.doc{display:flex;align-items:center;gap:18px;padding:20px 24px;border-radius:18px;background:#fff;box-shadow:0 14px 34px rgba(15,40,90,.08);color:inherit;text-decoration:none;transition:transform .3s,box-shadow .3s}
+.doc:hover{transform:translateY(-4px);box-shadow:0 22px 44px rgba(15,40,90,.14)}
+.ico-pdf{flex:none;filter:drop-shadow(0 6px 10px rgba(229,37,42,.25));transition:.3s}
+.doc:hover .ico-pdf{transform:rotate(-6deg) scale(1.06)}
+.doc span{flex:1}.doc strong{display:block;color:var(--primaire);font-size:16px}
+.doc small{color:var(--texte-doux,#5B6478)}
+.doc .dl{flex:none;color:var(--or-fonce);transition:.3s}.doc:hover .dl{transform:translateY(3px);color:var(--primaire)}
+@media (max-width:900px){.panneau-prepa:not([hidden]){grid-template-columns:1fr}.photo-prepa{aspect-ratio:16/10}.documents{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -757,24 +774,39 @@ td.a-completer{display:table-cell}
       </div>
       <div class="onglets revele" role="tablist" aria-label="Filières prépas"><button role="tab" aria-selected="true" aria-controls="p-bcpst" id="t-bcpst">BCPST – BIO</button><button role="tab" aria-selected="false" aria-controls="p-mp2i" id="t-mp2i">MP2I</button><button role="tab" aria-selected="false" aria-controls="p-mpsi" id="t-mpsi">MPSI – MP</button><button role="tab" aria-selected="false" aria-controls="p-ecg" id="t-ecg">ECS – ECG</button><button role="tab" aria-selected="false" aria-controls="p-pcsi" id="t-pcsi">PCSI – PSI</button></div>
       <div class="panneau-prepa verre" role="tabpanel" id="p-bcpst" aria-labelledby="t-bcpst">
+        <figure class="photo-prepa"><img src="images/prepa-bcpst.jpg" alt="Groupe d'étudiants de la prépa BCPST devant un bâtiment du campus" loading="lazy"></figure>
+        <div class="contenu-prepa">
         <div class="tete-prepa"><span class="sigle-xl">BCPST – BIO</span><div><h3>Biologie, Chimie, Physique et Sciences de la Terre</h3><p>Débouchés : intégrer les écoles d'ingénieurs</p></div></div>
         <div class="zones"><div class="zone"><h4><span class="ico-or"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 22V4M4 4h12l-2 4 2 4H4"/></svg></span>Nationales <small>3</small></h4><div class="ecoles"><span>ESETEC</span><span>INP-HB</span><span>U-MAN</span></div></div><div class="zone"><h4><span class="ico-or"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2c3 3 3 17 0 20M12 2c-3 3-3 17 0 20"/></svg></span>Interafricaines <small>3</small></h4><div class="ecoles"><span>2IE (Burkina Faso)</span><span>EAMAU (Togo)</span><span>E-Mines (Maroc)</span></div></div><div class="zone"><h4><span class="ico-or"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2l2.4 4.9 5.4.8-3.9 3.8.9 5.4L12 14.3 7.2 16.9l.9-5.4L4.2 7.7l5.4-.8z"/></svg></span>Européennes <small>1</small></h4><div class="ecoles"><span>EG@ (France)</span></div></div></div>
+        </div>
       </div>
       <div class="panneau-prepa verre" role="tabpanel" id="p-mp2i" aria-labelledby="t-mp2i" hidden>
+        <figure class="photo-prepa"><img src="images/prepa-mp2i.jpg" alt="Étudiantes de prépa MP2I en train de travailler en classe" loading="lazy"></figure>
+        <div class="contenu-prepa">
         <div class="tete-prepa"><span class="sigle-xl">MP2I</span><div><h3>Mathématiques, Physique, Ingénierie et Informatique</h3><p>Débouchés : intégrer les écoles d'ingénieurs</p></div></div>
         <div class="zones"><div class="zone"><h4><span class="ico-or"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 22V4M4 4h12l-2 4 2 4H4"/></svg></span>Nationales <small>4</small></h4><div class="ecoles"><span>ESETEC</span><span>INP-HB</span><span>ENSEA</span><span>ESATIC</span></div></div><div class="zone"><h4><span class="ico-or"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2c3 3 3 17 0 20M12 2c-3 3-3 17 0 20"/></svg></span>Interafricaines <small>5</small></h4><div class="ecoles"><span>2IE (Burkina Faso)</span><span>EAMAU (Togo)</span><span>Centrale Casablanca (Maroc)</span><span>ENSI (Maroc)</span><span>E-Mines (Maroc)</span></div></div><div class="zone"><h4><span class="ico-or"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2l2.4 4.9 5.4.8-3.9 3.8.9 5.4L12 14.3 7.2 16.9l.9-5.4L4.2 7.7l5.4-.8z"/></svg></span>Européennes <small>9</small></h4><div class="ecoles"><span>EG@ (France)</span><span>X-Polytechnique (France)</span><span>Paris-Dauphine</span><span>ESTP-Paris</span><span>Mines-Ponts</span><span>ISFA (France)</span><span>CESI (France)</span><span>ESA (France)</span><span>ISTOM (France)</span></div></div></div>
+        </div>
       </div>
       <div class="panneau-prepa verre" role="tabpanel" id="p-mpsi" aria-labelledby="t-mpsi" hidden>
+        <figure class="photo-prepa"><img src="images/prepa-mpsi.jpg" alt="Étudiants de prépa MPSI-MP marchant dans une galerie du campus" loading="lazy"></figure>
+        <div class="contenu-prepa">
         <div class="tete-prepa"><span class="sigle-xl">MPSI – MP</span><div><h3>Mathématiques, Physique et Sciences de l'Ingénieur</h3><p>Débouchés : intégrer les écoles d'ingénieurs</p></div></div>
         <div class="zones"><div class="zone"><h4><span class="ico-or"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 22V4M4 4h12l-2 4 2 4H4"/></svg></span>Nationales <small>5</small></h4><div class="ecoles"><span>ESETEC</span><span>INP-HB</span><span>ENSEA</span><span>ESATIC</span><span>UP-San Pedro</span></div></div><div class="zone"><h4><span class="ico-or"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2c3 3 3 17 0 20M12 2c-3 3-3 17 0 20"/></svg></span>Interafricaines <small>5</small></h4><div class="ecoles"><span>2IE (Burkina Faso)</span><span>EAMAU (Togo)</span><span>Centrale Casablanca (Maroc)</span><span>ENSI (Maroc)</span><span>E-Mines (Maroc)</span></div></div><div class="zone"><h4><span class="ico-or"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2l2.4 4.9 5.4.8-3.9 3.8.9 5.4L12 14.3 7.2 16.9l.9-5.4L4.2 7.7l5.4-.8z"/></svg></span>Européennes <small>9</small></h4><div class="ecoles"><span>EG@ (France)</span><span>X-Polytechnique (France)</span><span>Paris-Dauphine</span><span>ESTP-Paris</span><span>Mines-Ponts</span><span>ISFA (France)</span><span>CESI (France)</span><span>ESA (France)</span><span>ISTOM (France)</span></div></div></div>
+        </div>
       </div>
       <div class="panneau-prepa verre" role="tabpanel" id="p-ecg" aria-labelledby="t-ecg" hidden>
+        <figure class="photo-prepa"><img src="images/prepa-ecg.jpg" alt="Étudiants de prépa ECS-ECG résolvant un exercice au tableau" loading="lazy"></figure>
+        <div class="contenu-prepa">
         <div class="tete-prepa"><span class="sigle-xl">ECS – ECG</span><div><h3>Classe économique et commerciale</h3><p>Débouchés : intégrer les grandes écoles</p></div></div>
         <div class="zones"><div class="zone"><h4><span class="ico-or"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 22V4M4 4h12l-2 4 2 4H4"/></svg></span>Nationales <small>3</small></h4><div class="ecoles"><span>ESETEC</span><span>INP-HB</span><span>ENSEA</span></div></div><div class="zone"><h4><span class="ico-or"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2c3 3 3 17 0 20M12 2c-3 3-3 17 0 20"/></svg></span>Interafricaines <small>1</small></h4><div class="ecoles"><span>CESAG Dakar (Sénégal)</span></div></div><div class="zone"><h4><span class="ico-or"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2l2.4 4.9 5.4.8-3.9 3.8.9 5.4L12 14.3 7.2 16.9l.9-5.4L4.2 7.7l5.4-.8z"/></svg></span>Européennes <small>3</small></h4><div class="ecoles"><span>La Rochelle (France)</span><span>EM Normandie (France)</span><span>Concours Passerelle</span></div></div></div>
+        </div>
       </div>
       <div class="panneau-prepa verre" role="tabpanel" id="p-pcsi" aria-labelledby="t-pcsi" hidden>
+        <figure class="photo-prepa"><img src="images/prepa-pcsi.jpg" alt="Étudiants de prépa PCSI-PSI en cours dans une salle de classe" loading="lazy"></figure>
+        <div class="contenu-prepa">
         <div class="tete-prepa"><span class="sigle-xl">PCSI – PSI</span><div><h3>Physique, Chimie et Sciences de l'Ingénieur</h3><p>Débouchés : intégrer les écoles d'ingénieurs</p></div></div>
         <div class="zones"><div class="zone"><h4><span class="ico-or"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 22V4M4 4h12l-2 4 2 4H4"/></svg></span>Nationales <small>4</small></h4><div class="ecoles"><span>ESETEC</span><span>INP-HB</span><span>ESATIC</span><span>UP-San Pedro</span></div></div><div class="zone"><h4><span class="ico-or"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2c3 3 3 17 0 20M12 2c-3 3-3 17 0 20"/></svg></span>Interafricaines <small>5</small></h4><div class="ecoles"><span>2IE (Burkina Faso)</span><span>EAMAU (Togo)</span><span>Centrale Casablanca (Maroc)</span><span>ENSI (Maroc)</span><span>E-Mines (Maroc)</span></div></div><div class="zone"><h4><span class="ico-or"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2l2.4 4.9 5.4.8-3.9 3.8.9 5.4L12 14.3 7.2 16.9l.9-5.4L4.2 7.7l5.4-.8z"/></svg></span>Européennes <small>9</small></h4><div class="ecoles"><span>EG@ (France)</span><span>X-Polytechnique (France)</span><span>Paris-Dauphine</span><span>ESTP-Paris</span><span>Mines-Ponts</span><span>ISFA (France)</span><span>CESI (France)</span><span>ESA (France)</span><span>ISTOM (France)</span></div></div></div>
+        </div>
       </div>
     </div>
   </section>
@@ -812,6 +844,11 @@ td.a-completer{display:table-cell}
           </ul>
           <div class="progression"><div id="barre"></div></div>
         </div>
+      </div>
+      <h3 class="sous-titre revele" style="margin:36px 0 0;text-align:center">Documents à télécharger</h3>
+      <div class="documents cascade">
+        <a class="doc verre revele" href="documents/ESETEC_FLYER_GENERAL.pdf" target="_blank" rel="noopener"><svg class="ico-pdf" width="44" height="52" viewBox="0 0 44 52" aria-hidden="true"><path d="M4 0h26l14 14v34a4 4 0 0 1-4 4H4a4 4 0 0 1-4-4V4a4 4 0 0 1 4-4z" fill="#E5252A"/><path d="M30 0v10a4 4 0 0 0 4 4h10z" fill="#F7A3A5"/><text x="22" y="40" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-weight="800" font-size="12" fill="#fff">PDF</text></svg><span><strong>Flyer général ESETEC</strong><small>PDF · 2 pages · 1,2 Mo</small></span><svg class="dl" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 21h16"/></svg></a>
+        <a class="doc verre revele" href="documents/ESETEC_PAIEMENTS_INSCRIPTIONS_ET_SCOLARITES.pdf" target="_blank" rel="noopener"><svg class="ico-pdf" width="44" height="52" viewBox="0 0 44 52" aria-hidden="true"><path d="M4 0h26l14 14v34a4 4 0 0 1-4 4H4a4 4 0 0 1-4-4V4a4 4 0 0 1 4-4z" fill="#E5252A"/><path d="M30 0v10a4 4 0 0 0 4 4h10z" fill="#F7A3A5"/><text x="22" y="40" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-weight="800" font-size="12" fill="#fff">PDF</text></svg><span><strong>Paiements : inscriptions et scolarités</strong><small>PDF · 2 pages · 680 Ko</small></span><svg class="dl" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 21h16"/></svg></a>
       </div>
       <div class="actions revele" style="justify-content:center;margin-top:32px">
         <a href="https://new.esetec.ci/index.php/Main/candidature_prepa" class="btn btn-or">Déposer ma candidature <svg width="18" height="18"><use href="#fleche"/></svg></a>
