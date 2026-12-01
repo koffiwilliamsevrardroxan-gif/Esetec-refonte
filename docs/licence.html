@@ -680,6 +680,24 @@ td.a-completer{display:table-cell}
 @media (max-width:1000px){.atouts{grid-template-columns:1fr 1fr}}
 @media (max-width:900px){.intro-lic .conteneur{grid-template-columns:1fr;gap:40px}.photo-lic{max-width:380px;margin:0 auto}.photo-lic figcaption{right:12px}}
 @media (max-width:560px){.atouts,.faits-ligne,.frais-lic{grid-template-columns:1fr}}
+/* =====================================================================
+   RESPONSIVE – ajustements petits écrans
+   ===================================================================== */
+html{overflow-x:clip}
+.conteneur>*,.grille>*,[class*="grille"]>*{min-width:0}
+h1,h2,h3,h4,p,li,strong,small,a{overflow-wrap:break-word}
+.doc>span{min-width:0}
+@media (max-width:600px){
+  .btn{white-space:normal;text-align:center;justify-content:center;padding:13px 20px;line-height:1.35}
+  .actions{flex-direction:column;align-items:stretch;gap:12px}
+  .actions .btn{width:100%}
+  .nav-pre{flex-wrap:wrap}
+  .doc{gap:12px;padding:16px}
+  .etapes{grid-template-columns:1fr;padding-left:0}
+  .etiquette{letter-spacing:.15em}
+  .tableau-boite{position:relative}
+  .tableau-boite::after{content:"⇆ Faites glisser le tableau";position:sticky;left:0;display:block;padding:8px 14px;font-size:12px;color:var(--or-fonce);background:#FFF8E6}
+}
 </style>
 </head>
 <body>
