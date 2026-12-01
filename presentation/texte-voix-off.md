@@ -18,17 +18,19 @@
 
 ---
 
-# Texte de la voix off – vidéo « Les animations du site » (41 s)
+# Vidéo « Les animations du site » (1 min 01) – voix off incluse
 
-Vidéo : `Animations-ESETEC-KOFFI-Williams-Evrard-Roxan.mp4`
+Vidéo : `Animations-ESETEC-KOFFI-Williams-Evrard-Roxan.mp4` (la voix off est déjà dedans, voix de synthèse française).
 
-| Temps | À l'écran | Texte à dire |
+| Temps | Animation | Texte dit |
 |---|---|---|
-| 0:00 – 0:04 | Titre | Voici les animations du site, réalisées avec les techniques vues en TP et en TD. |
-| 0:04 – 0:10 | Accueil | Le menu et le titre apparaissent en cascade, mot par mot, et une machine à écrire fait défiler les formations. |
-| 0:10 – 0:13 | Boutons | Au survol, un reflet lumineux traverse les boutons. |
-| 0:13 – 0:18 | Cartes | Les cartes se soulèvent, et un projecteur doré suit la souris. |
-| 0:18 – 0:23 | Formations | Au défilement, les éléments apparaissent en cascade, les uns après les autres. |
-| 0:23 – 0:26 | Parcours | La frise du parcours se dessine progressivement. |
-| 0:26 – 0:36 | Connexion | Sur la page de connexion, le champ actif s'illumine, on peut afficher le mot de passe, et le bouton vérifie les champs avant l'envoi. Le lien « Mot de passe oublié » change de panneau avec une transition. |
-| 0:36 – 0:41 | Récapitulatif | Toutes ces animations sont faites en HTML, CSS et JavaScript, sans bibliothèque, et se désactivent si l'utilisateur le demande. |
+| 0:00 | Titre | Voici les animations du site de l'ESETEC. J'ai utilisé les effets vus dans le TP sur les animations. |
+| 0:06 | Animation en cascade | D'abord, l'animation en cascade : le menu et le titre apparaissent mot par mot, puis une machine à écrire fait défiler les formations. |
+| 0:14 | Reflet lumineux | Ensuite, le reflet lumineux : au survol, une bande de lumière traverse le bouton. |
+| 0:20 | Survol | Avec l'animation de survol, la carte se soulève, et un projecteur doré suit la souris. |
+| 0:26 | Cascade au défilement | Au défilement, les cartes apparaissent en cascade, les unes après les autres. |
+| 0:31 | Frise | La frise du parcours se dessine progressivement. |
+| 0:34 | Connexion | Sur la page de connexion, le champ actif s'illumine, et on peut afficher ou masquer le mot de passe. |
+| 0:41 | Effet de clic | Quand on clique, le bouton se rétrécit légèrement, pour montrer qu'il est pressé. |
+| 0:46 | Mot de passe oublié | Le lien « mot de passe oublié » change de panneau avec une transition douce. |
+| 0:51 | Récapitulatif | En résumé : cascade, reflet lumineux, survol, clic, machine à écrire et frise animée. Le tout en HTML, CSS et JavaScript, sans bibliothèque. |
