@@ -770,7 +770,10 @@ td.a-completer{display:table-cell}
 .plans{background:linear-gradient(180deg,#F4F7FE,#fff)}
 .grille-plans{display:grid;grid-template-columns:1fr 1fr;gap:28px}
 .plan-carte{border-radius:24px;overflow:hidden;background:#fff;box-shadow:0 18px 44px rgba(15,40,90,.12)}
-.plan-carte iframe{display:block;width:100%;height:300px;border:0;background:#E8EEF8}
+.cadre-carte{position:relative;height:300px;background:#E8EEF8}
+.plan-carte iframe{position:relative;z-index:1;display:block;width:100%;height:300px;border:0;background:transparent}
+.secours-carte{position:absolute;inset:0;display:grid;place-items:center;align-content:center;gap:8px;text-align:center;color:var(--primaire);font-weight:600}
+.secours-carte small{font-weight:400;color:var(--texte-doux,#5B6478)}
 .plan-info{padding:22px 26px 26px}
 .plan-info h3{margin:0 0 6px;font:800 24px "Playfair Display",serif;color:var(--primaire)}
 .plan-info p{margin:0 0 16px;color:var(--texte-doux,#5B6478)}
@@ -889,11 +892,11 @@ h1,h2,h3,h4,p,li,strong,small,a{overflow-wrap:break-word}
       </div>
       <div class="grille-plans">
         <div class="plan-carte verre revele">
-          <iframe title="Carte : ESETEC Yamoussoukro" src="https://www.google.com/maps?q=ESETEC%20Yamoussoukro&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+          <div class="cadre-carte"><div class="secours-carte"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg><span>Chargement de la carte…<br><small>Connexion internet nécessaire</small></span></div><iframe title="Carte : ESETEC Yamoussoukro" src="https://maps.google.com/maps?q=ESETEC%20Yamoussoukro&amp;hl=fr&amp;z=15&amp;output=embed" loading="lazy" allowfullscreen></iframe></div>
           <div class="plan-info"><h3>Yamoussoukro</h3><p>Kami, derrière le CAFOP (près du château d'eau)</p><a class="btn btn-or" href="https://www.google.com/maps/search/?api=1&query=ESETEC%20Yamoussoukro" target="_blank" rel="noopener">Ouvrir dans Google Maps <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3h7v7M10 14 21 3M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5"/></svg></a></div>
         </div>
         <div class="plan-carte verre revele">
-          <iframe title="Carte : ESETEC Abidjan" src="https://www.google.com/maps?q=ESETEC%20Cocody%20Allabra%20Abidjan&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+          <div class="cadre-carte"><div class="secours-carte"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg><span>Chargement de la carte…<br><small>Connexion internet nécessaire</small></span></div><iframe title="Carte : ESETEC Abidjan" src="https://maps.google.com/maps?q=ESETEC%20Cocody%20Allabra%20Abidjan&amp;hl=fr&amp;z=15&amp;output=embed" loading="lazy" allowfullscreen></iframe></div>
           <div class="plan-info"><h3>Abidjan</h3><p>Cocody Allabra, derrière Cap Nord</p><a class="btn btn-or" href="https://www.google.com/maps/search/?api=1&query=ESETEC%20Cocody%20Allabra%20Abidjan" target="_blank" rel="noopener">Ouvrir dans Google Maps <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3h7v7M10 14 21 3M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5"/></svg></a></div>
         </div>
       </div>
