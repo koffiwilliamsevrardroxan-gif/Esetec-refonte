@@ -4,7 +4,7 @@ Projet étudiant : refonte de la page d'accueil du site [educ.esetec.ci](https:/
 Maquette non officielle, réalisée en HTML, CSS et JavaScript, **sans framework**.
 
 ## Voir le site
-- En ligne (GitHub Pages) : https://koffiwilliamsevrardroxan-gif.github.io/esetec-refonte/
+- En ligne (GitHub Pages) : https://koffiwilliamsevrardroxan-gif.github.io/Esetec-refonte/
 - En local : ouvrir `docs/index.html` dans un navigateur.
 
 ## Contenu du dépôt
