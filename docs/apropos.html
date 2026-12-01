@@ -572,6 +572,12 @@ td.a-completer{display:table-cell}
 .heb-tab{max-width:560px;margin:28px auto 0}.heb-tab .tarifs{min-width:0}
 @media (max-width:900px){.conditions{grid-template-columns:1fr}.panneau{grid-template-columns:1fr}}
 @media (max-width:480px){.liste-campus{grid-template-columns:1fr}.lmd-boite{flex-direction:column;padding:24px}}
+.plan{margin:0 0 40px;position:relative;border-radius:24px;border:8px solid #fff;box-shadow:0 30px 60px rgba(15,40,90,.18);overflow:hidden;background:#fff}
+.plan img{display:block;width:100%;height:auto;border-radius:16px}
+.plan figcaption{position:absolute;left:20px;top:20px;padding:12px 18px;border-radius:14px;background:rgba(255,255,255,.93);backdrop-filter:blur(8px);box-shadow:0 10px 30px rgba(15,40,90,.15);font-weight:600;color:var(--primaire)}
+.plan figcaption small{display:block;font-weight:400;color:var(--or-fonce)}
+#o-etude .photo-campus img{object-position:center 30%}
+@media (max-width:600px){.plan figcaption{position:static;box-shadow:none;padding:12px 6px 4px}}
 </style>
 </head>
 <body>
@@ -693,6 +699,10 @@ td.a-completer{display:table-cell}
         <h2>Le campus de l'<em class="dore">ESETEC</em></h2>
         <p>En construction sur une superficie de 8,225 hectares, il pourra accueillir 5 400 étudiants dans les années à venir.</p>
       </div>
+      <figure class="plan revele">
+        <img src="images/maquette.jpg" alt="Maquette du campus : blocs de classes, amphithéâtres, salles spécialisées, bibliothèque, administration, business center, restaurant, centre de santé, dortoirs, maison des hôtes, terrain de foot, gymnase et piscine" loading="lazy" width="853" height="300">
+        <figcaption>Maquette du campus<small>Plan d'ensemble des futurs bâtiments</small></figcaption>
+      </figure>
       <div class="onglets revele" role="tablist" aria-label="Le campus comportera">
         <button role="tab" aria-selected="true" aria-controls="o-etude" id="t-etude">Cadre d'étude</button>
         <button role="tab" aria-selected="false" aria-controls="o-heb" id="t-heb">Hébergement</button>
