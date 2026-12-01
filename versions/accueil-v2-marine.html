@@ -1,0 +1,629 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ESETEC – BTS, Prépas, Licence, Ingénieurs</title>
+<meta name="description" content="ESETEC Côte d'Ivoire : BTS, classes préparatoires, licence professionnelle, cycles ingénieurs et masters, cours à distance. Rentrée 2026-2027 le 1er octobre 2026.">
+<link rel="icon" href="images/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --marine:#0B1E3F; --marine-2:#13305F; --bleu:#1F5FBF; --ciel:#EAF1FB;
+  --rouge:#D7141A; --rouge-fonce:#B01015; --or:#E3B23C; --or-doux:#FBF3DE;
+  --encre:#0F172A; --texte:#334155; --gris:#64748B; --bord:#E2E8F0; --fond-doux:#F5F7FB;
+  --rayon:16px; --ombre:0 12px 32px rgba(11,30,63,.10);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,sans-serif;color:var(--texte);background:#fff;line-height:1.6;font-size:16px;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{font-family:Poppins,sans-serif;color:var(--encre);line-height:1.2}
+.conteneur{width:min(1180px,100% - 32px);margin-inline:auto}
+:focus-visible{outline:3px solid var(--or);outline-offset:3px;border-radius:4px}
+.saut{position:absolute;left:-999px;top:8px;background:var(--marine);color:#fff;padding:8px 14px;z-index:100}
+.saut:focus{left:8px}
+
+/* ---------- Boutons ---------- */
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 26px;border-radius:999px;font-weight:600;font-size:15px;transition:.25s;border:2px solid transparent;white-space:nowrap;position:relative;overflow:hidden}
+.btn svg{transition:transform .25s}
+.btn:hover svg{transform:translateX(4px)}
+.btn-rouge{background:var(--rouge);color:#fff;box-shadow:0 10px 24px rgba(215,20,26,.30)}
+.btn-rouge:hover{background:var(--rouge-fonce);transform:translateY(-2px)}
+.btn-rouge::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.35),transparent);transform:skewX(-20deg);animation:reflet 4s infinite}
+@keyframes reflet{0%,70%{left:-60%}100%{left:130%}}
+.btn-contour{border-color:rgba(255,255,255,.6);color:#fff;background:rgba(255,255,255,.06);backdrop-filter:blur(6px)}
+.btn-contour:hover{background:#fff;color:var(--marine)}
+
+/* ---------- Bandeau ---------- */
+.annonce{background:var(--marine);color:#fff;font-size:14px;text-align:center;padding:10px 16px}
+.annonce .point{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--or);margin-right:8px;vertical-align:middle;animation:pulse 1.8s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(227,178,60,.7)}100%{box-shadow:0 0 0 10px rgba(227,178,60,0)}}
+.annonce strong{color:var(--or)}
+.annonce a{text-decoration:underline;text-underline-offset:3px;margin-left:8px;font-weight:600}
+
+/* ---------- En-tête ---------- */
+.entete{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.97);backdrop-filter:blur(10px);transition:box-shadow .3s}
+.entete.defile{box-shadow:0 6px 24px rgba(11,30,63,.10)}
+.entete .conteneur{display:flex;align-items:center;justify-content:space-between;height:80px;gap:20px;transition:height .3s}
+.entete.defile .conteneur{height:68px}
+.logo img{height:58px;width:auto;transition:height .3s}
+.entete.defile .logo img{height:48px}
+.nav{display:flex;align-items:center;gap:2px}
+.nav>a,.menu-btn{font-weight:500;font-size:15px;color:var(--encre);padding:10px 14px;border-radius:8px;background:none;border:0;cursor:pointer;font-family:inherit;display:flex;align-items:center;gap:4px;position:relative}
+.nav>a:not(.btn)::after,.menu-btn::after{content:"";position:absolute;left:14px;right:14px;bottom:4px;height:2px;background:var(--rouge);transform:scaleX(0);transform-origin:left;transition:transform .25s}
+.nav>a:not(.btn):hover::after,.menu-btn:hover::after,.nav>a[aria-current]::after{transform:scaleX(1)}
+.nav>a[aria-current]{color:var(--marine);font-weight:600}
+.nav>a.btn{background:var(--rouge);color:#fff;padding:11px 22px;border-radius:999px;margin-left:10px}
+.nav>a.btn:hover{background:var(--rouge-fonce)}
+.deroulant{position:relative}
+.sous-menu{position:absolute;top:calc(100% + 8px);left:0;min-width:250px;background:#fff;border:1px solid var(--bord);border-radius:14px;box-shadow:var(--ombre);padding:8px;opacity:0;visibility:hidden;transform:translateY(8px);transition:.2s}
+.deroulant:hover .sous-menu,.deroulant.ouvert .sous-menu{opacity:1;visibility:visible;transform:none}
+.sous-menu a{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:8px;color:var(--encre);font-size:15px}
+.sous-menu a::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--or)}
+.sous-menu a:hover{background:var(--ciel);color:var(--marine)}
+.burger{display:none;background:none;border:0;padding:8px;cursor:pointer}
+.burger span{display:block;width:24px;height:2px;background:var(--marine);margin:5px 0;transition:.25s}
+.burger[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.burger[aria-expanded="true"] span:nth-child(2){opacity:0}
+.burger[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+
+/* ---------- Héros ---------- */
+.heros{position:relative;min-height:min(86vh,760px);display:flex;align-items:center;color:#fff;overflow:hidden;background:var(--marine)}
+.diapos,.diapos div{position:absolute;inset:0}
+.diapos div{background-size:cover;background-position:center;opacity:0;transform:scale(1.08);transition:opacity 1.4s ease}
+.diapos div.active{opacity:1;animation:zoom 7s ease-out forwards}
+@keyframes zoom{from{transform:scale(1.12)}to{transform:scale(1)}}
+.heros::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(100deg,rgba(11,30,63,.96) 0%,rgba(11,30,63,.82) 45%,rgba(11,30,63,.35) 100%)}
+.heros .conteneur{position:relative;z-index:2;padding:90px 0 120px}
+.badge{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--or);border:1px solid rgba(227,178,60,.45);background:rgba(227,178,60,.10);padding:7px 16px;border-radius:999px;margin-bottom:22px}
+.heros h1{color:#fff;font-size:clamp(36px,5.6vw,64px);max-width:760px;font-weight:800}
+.heros h1 .mot{display:inline-block;opacity:0;transform:translateY(30px);animation:monte .7s cubic-bezier(.2,.7,.2,1) forwards}
+.heros h1 .or{color:var(--or)}
+@keyframes monte{to{opacity:1;transform:none}}
+.machine{font-family:Poppins,sans-serif;font-size:clamp(20px,2.6vw,28px);font-weight:600;margin-top:18px;color:rgba(255,255,255,.9);min-height:1.4em}
+.machine .tape{color:var(--or)}
+.machine .curseur{display:inline-block;width:3px;height:1em;background:var(--or);margin-left:3px;vertical-align:-3px;animation:clignote 1s steps(1) infinite}
+@keyframes clignote{50%{opacity:0}}
+.heros p.intro{font-size:clamp(16px,1.9vw,18px);max-width:560px;margin:18px 0 34px;color:rgba(255,255,255,.82)}
+.actions{display:flex;flex-wrap:wrap;gap:14px}
+.apparait{opacity:0;transform:translateY(20px);animation:monte .8s ease forwards}
+.etoile{position:absolute;z-index:1;right:6%;top:50%;width:min(34vw,420px);margin-top:calc(min(34vw,420px) / -2);color:var(--or);opacity:.16;animation:tourne 40s linear infinite}
+@keyframes tourne{to{transform:rotate(360deg)}}
+.points-diapo{position:absolute;z-index:3;bottom:84px;right:max(16px,calc((100% - 1180px)/2));display:flex;gap:8px}
+.points-diapo button{width:10px;height:10px;border-radius:999px;border:0;background:rgba(255,255,255,.45);cursor:pointer;transition:.3s}
+.points-diapo button.active{width:30px;background:var(--or)}
+.souris{position:absolute;z-index:3;left:50%;bottom:78px;width:26px;height:42px;border:2px solid rgba(255,255,255,.6);border-radius:14px;transform:translateX(-50%)}
+.souris::after{content:"";position:absolute;left:50%;top:8px;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:#fff;animation:roule 1.8s infinite}
+@keyframes roule{0%{opacity:0;transform:translateY(0)}40%{opacity:1}100%{opacity:0;transform:translateY(12px)}}
+
+/* ---------- Accès rapides ---------- */
+.rapides{margin-top:-60px;position:relative;z-index:5}
+.rapides .grille{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.carte-rapide{background:#fff;border-radius:var(--rayon);box-shadow:var(--ombre);padding:24px;display:flex;gap:16px;align-items:center;border:1px solid var(--bord);transition:.3s}
+.carte-rapide:hover{transform:translateY(-6px);box-shadow:0 20px 40px rgba(11,30,63,.15)}
+.carte-rapide .ico{flex:none;width:52px;height:52px;border-radius:14px;display:grid;place-items:center;transition:transform .4s}
+.carte-rapide:hover .ico{transform:rotate(-8deg) scale(1.08)}
+.carte-rapide:nth-child(1) .ico{background:#FDECEC;color:var(--rouge)}
+.carte-rapide:nth-child(2) .ico{background:var(--ciel);color:var(--bleu)}
+.carte-rapide:nth-child(3) .ico{background:var(--or-doux);color:#B7860B}
+.carte-rapide strong{display:block;color:var(--encre);font-size:16px}
+.carte-rapide small{color:var(--gris);font-size:14px}
+.fleche{margin-left:auto;color:var(--gris);transition:.25s}
+.carte-rapide:hover .fleche{color:var(--rouge);transform:translateX(4px)}
+
+/* ---------- Sections ---------- */
+section{padding:96px 0}
+.titre-section{max-width:660px;margin-bottom:48px}
+.titre-section.centre{text-align:center;margin-inline:auto}
+.etiquette{display:inline-block;color:var(--rouge);font-weight:600;font-size:14px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:10px}
+.titre-section h2{font-size:clamp(28px,3.6vw,40px)}
+.titre-section p{margin-top:14px;color:var(--gris);font-size:17px}
+
+/* Révélation au défilement */
+.revele{opacity:0;transform:translateY(36px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+.revele.vu{opacity:1;transform:none}
+
+/* ---------- Formations ---------- */
+.formations{background:var(--fond-doux)}
+.formations .grille{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.carte{background:#fff;border:1px solid var(--bord);border-radius:var(--rayon);padding:30px;display:flex;flex-direction:column;position:relative;overflow:hidden;transition:transform .35s,box-shadow .35s}
+.carte::after{content:"";position:absolute;left:0;bottom:0;height:4px;width:100%;background:linear-gradient(90deg,var(--rouge),var(--or));transform:scaleX(0);transform-origin:left;transition:transform .4s}
+.carte:hover{transform:translateY(-8px);box-shadow:0 24px 48px rgba(11,30,63,.12)}
+.carte:hover::after{transform:scaleX(1)}
+.carte .ico{width:56px;height:56px;border-radius:16px;background:var(--marine);color:var(--or);display:grid;place-items:center;margin-bottom:20px;transition:transform .5s}
+.carte:hover .ico{transform:rotateY(180deg)}
+.carte .niveau{position:absolute;top:26px;right:26px;font-size:12px;font-weight:600;color:var(--bleu);background:var(--ciel);padding:4px 10px;border-radius:999px}
+.carte h3{font-size:20px;margin-bottom:8px}
+.carte p{color:var(--gris);font-size:15px;flex:1}
+.carte .lien{margin-top:20px;color:var(--rouge);font-weight:600;font-size:15px;display:inline-flex;gap:6px;align-items:center}
+.carte .lien:hover{gap:10px}
+
+/* ---------- Parcours ---------- */
+.parcours{background:var(--marine);color:#fff;position:relative;overflow:hidden}
+.parcours .titre-section h2{color:#fff}
+.parcours .titre-section p{color:rgba(255,255,255,.7)}
+.parcours .etiquette{color:var(--or)}
+.etapes{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;position:relative;list-style:none}
+.etapes::before{content:"";position:absolute;top:30px;left:12%;right:12%;height:2px;background:rgba(255,255,255,.15)}
+.etapes::after{content:"";position:absolute;top:30px;left:12%;right:12%;height:2px;background:linear-gradient(90deg,var(--or),var(--rouge));transform:scaleX(0);transform-origin:left;transition:transform 2s ease .3s}
+.etapes.vu::after{transform:scaleX(1)}
+.etape{text-align:center;position:relative;z-index:1}
+.etape .rond{width:62px;height:62px;border-radius:50%;margin:0 auto 18px;display:grid;place-items:center;font-family:Poppins;font-weight:700;font-size:18px;background:var(--marine-2);border:2px solid rgba(227,178,60,.5);color:var(--or);transition:.4s}
+.etapes.vu .etape .rond{background:var(--or);color:var(--marine);border-color:var(--or);transition-delay:var(--d)}
+.etape h3{color:#fff;font-size:18px}
+.etape .bac{color:var(--or);font-weight:600;font-size:14px}
+.etape p{color:rgba(255,255,255,.7);font-size:14px;margin-top:6px}
+
+/* ---------- Hébergement ---------- */
+.hebergement .conteneur{display:grid;grid-template-columns:1fr 1.05fr;gap:64px;align-items:center}
+.heb-visuel{position:relative}
+.heb-visuel img{border-radius:20px;width:100%;aspect-ratio:4/3.2;object-fit:cover;box-shadow:var(--ombre)}
+.heb-badge{position:absolute;left:-18px;bottom:28px;background:#fff;border-radius:16px;box-shadow:0 18px 40px rgba(11,30,63,.18);padding:16px 20px;display:flex;gap:14px;align-items:center;animation:flotte 4s ease-in-out infinite}
+.heb-badge .ico{width:46px;height:46px;border-radius:12px;background:var(--marine);color:var(--or);display:grid;place-items:center}
+.heb-badge strong{display:block;color:var(--encre);font-family:Poppins;font-size:20px;line-height:1.1}
+.heb-badge small{color:var(--gris);font-size:13px}
+.heb-badge.haut{left:auto;right:-14px;top:24px;bottom:auto;animation-delay:-2s}
+@keyframes flotte{50%{transform:translateY(-10px)}}
+.chambres{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:28px 0}
+.chambre{border:1px solid var(--bord);border-radius:16px;padding:22px;transition:.3s;position:relative;background:#fff}
+.chambre:hover{border-color:var(--or);transform:translateY(-4px);box-shadow:var(--ombre)}
+.chambre h3{font-size:18px}
+.chambre .prix{font-family:Poppins;font-weight:700;color:var(--marine);font-size:24px;margin:8px 0 2px}
+.chambre .prix small{font-size:14px;font-weight:500;color:var(--gris)}
+.chambre .caution{font-size:13px;color:var(--gris)}
+.chambre ul{list-style:none;margin-top:14px;display:grid;gap:6px;font-size:14px}
+.chambre li{display:flex;gap:8px}
+.chambre li::before{content:"✓";color:var(--or);font-weight:700}
+.chambre .vedette{position:absolute;top:-11px;right:18px;background:var(--rouge);color:#fff;font-size:12px;font-weight:600;padding:3px 10px;border-radius:999px}
+.equipements{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:30px}
+.equipements span{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:500;color:var(--marine);background:var(--ciel);padding:8px 14px;border-radius:999px;transition:.25s}
+.equipements span:hover{background:var(--marine);color:#fff}
+.btn-marine{border-color:var(--marine);color:var(--marine)}
+.btn-marine:hover{background:var(--marine);color:#fff}
+
+/* ---------- Pourquoi ---------- */
+.pourquoi .conteneur{display:grid;grid-template-columns:1.05fr 1fr;gap:64px;align-items:center}
+.photos{display:grid;grid-template-columns:1fr 1fr;gap:16px;position:relative}
+.photos img{border-radius:var(--rayon);width:100%;height:100%;object-fit:cover;box-shadow:var(--ombre)}
+.photos img:first-child{grid-row:span 2;min-height:420px}
+.photos::before{content:"";position:absolute;left:-18px;bottom:-18px;width:140px;height:140px;border-radius:var(--rayon);background:radial-gradient(var(--or) 2px,transparent 2.5px) 0 0/16px 16px;z-index:-1}
+.points{list-style:none;display:grid;gap:18px}
+.points li{display:flex;gap:16px;padding:18px;border-radius:14px;border:1px solid var(--bord);transition:.3s}
+.points li:hover{border-color:var(--or);background:var(--or-doux)}
+.points .puce{flex:none;width:42px;height:42px;border-radius:12px;background:var(--marine);color:var(--or);display:grid;place-items:center}
+.points strong{display:block;color:var(--encre);font-size:16px}
+.points span{color:var(--gris);font-size:15px}
+
+/* ---------- Partenaires (défilement infini) ---------- */
+.partenaires{padding:72px 0;background:var(--fond-doux)}
+.partenaires h2{font-size:14px;text-transform:uppercase;letter-spacing:.14em;color:var(--gris);font-family:Inter,sans-serif;font-weight:600;text-align:center;margin-bottom:34px}
+.defilant{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+.piste{display:flex;gap:20px;width:max-content;animation:defile 35s linear infinite}
+.defilant:hover .piste{animation-play-state:paused}
+@keyframes defile{to{transform:translateX(calc(-50% - 10px))}}
+.piste a{flex:none;width:170px;height:92px;background:#fff;border:1px solid var(--bord);border-radius:14px;display:grid;place-items:center;padding:14px 20px;transition:.3s}
+.piste img{max-height:54px;width:auto;filter:grayscale(1);opacity:.7;transition:.3s}
+.piste a:hover{box-shadow:var(--ombre)}
+.piste a:hover img{filter:none;opacity:1}
+
+/* ---------- Appel à l'action ---------- */
+.appel{padding:0 0 96px;background:var(--fond-doux)}
+.appel .boite{background:linear-gradient(120deg,var(--marine) 0%,var(--marine-2) 60%,var(--bleu) 130%);border-radius:24px;padding:56px;color:#fff;display:flex;justify-content:space-between;align-items:center;gap:28px;flex-wrap:wrap;position:relative;overflow:hidden}
+.appel .etoile{right:-60px;top:50%;width:300px;margin-top:-150px;opacity:.12}
+.appel h2{color:#fff;font-size:clamp(24px,3vw,36px);position:relative}
+.appel p{color:rgba(255,255,255,.8);margin-top:8px;position:relative}
+.appel .btn{position:relative}
+
+/* ---------- Pied de page ---------- */
+.pied{background:#081630;color:rgba(255,255,255,.72);padding:72px 0 24px;font-size:15px;border-top:4px solid var(--rouge)}
+.pied .grille{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.1fr;gap:40px}
+.pied h3{color:#fff;font-size:16px;margin-bottom:18px}
+.pied ul{list-style:none;display:grid;gap:10px}
+.pied ul a{transition:.2s}
+.pied ul a:hover{color:var(--or);padding-left:4px}
+.pied .logo-pied{background:#fff;border-radius:12px;padding:10px 14px;display:inline-block;margin-bottom:16px}
+.pied .logo-pied img{height:46px}
+.reseaux{display:flex;gap:10px;margin-top:20px}
+.reseaux a{width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.08);display:grid;place-items:center;color:#fff;transition:.25s}
+.reseaux a:hover{background:var(--or);color:var(--marine);transform:translateY(-3px)}
+.bas{border-top:1px solid rgba(255,255,255,.1);margin-top:52px;padding-top:22px;font-size:14px;text-align:center}
+
+/* ---------- Responsive ---------- */
+@media (max-width:980px){
+  .formations .grille{grid-template-columns:1fr 1fr}
+  .pourquoi .conteneur,.hebergement .conteneur{grid-template-columns:1fr}
+  .heb-badge{left:12px}.heb-badge.haut{right:12px}
+  .pied .grille{grid-template-columns:1fr 1fr}
+  .etoile{opacity:.08}
+}
+@media (max-width:860px){
+  .burger{display:block}
+  .nav{position:absolute;top:100%;left:0;right:0;background:#fff;flex-direction:column;align-items:stretch;padding:12px 16px 20px;border-top:1px solid var(--bord);box-shadow:var(--ombre);display:none;max-height:calc(100vh - 120px);overflow:auto}
+  .nav.ouvert{display:flex}
+  .nav>a,.menu-btn{padding:14px 8px;font-size:17px;width:100%;justify-content:space-between}
+  .nav>a:not(.btn)::after,.menu-btn::after{display:none}
+  .sous-menu{position:static;box-shadow:none;border:0;padding:0 0 0 8px;display:none;opacity:1;visibility:visible;transform:none}
+  .deroulant.ouvert .sous-menu{display:block}
+  .nav>a.btn{margin:12px 0 0;justify-content:center}
+  .rapides .grille{grid-template-columns:1fr}
+  .rapides{margin-top:-44px}
+  .etapes{grid-template-columns:1fr 1fr;row-gap:40px}
+  .etapes::before,.etapes::after{display:none}
+  .souris{display:none}
+}
+@media (max-width:600px){
+  section{padding:68px 0}
+  .formations .grille,.pied .grille{grid-template-columns:1fr}
+  .heros{min-height:auto}
+  .heros .conteneur{padding:64px 0 100px}
+  .actions .btn{flex:1;justify-content:center}
+  .points-diapo{bottom:62px}
+  .photos img:first-child{min-height:280px}
+  .appel .boite{padding:36px 24px}
+  .appel .btn{width:100%;justify-content:center}
+  .chambres{grid-template-columns:1fr}
+  .heb-badge.haut{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .revele,.heros h1 .mot,.apparait{opacity:1;transform:none}
+  .piste{flex-wrap:wrap;width:auto;justify-content:center}
+}
+</style>
+</head>
+<body>
+<a class="saut" href="#contenu">Aller au contenu</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="etoile" viewBox="0 0 100 100"><path fill="currentColor" d="M50 0l9 24 23-11-11 23 24 9-24 9 11 23-23-11-9 24-9-24-23 11 11-23-24-9 24-9-11-23 23 11z"/></symbol>
+  <symbol id="fleche" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></symbol>
+</svg>
+
+<div class="annonce">
+  <span class="point"></span>Rentrée 2026-2027 : début des cours BTS &amp; Licence le <strong>1er octobre 2026</strong>
+  <a href="https://educ.esetec.ci/formulairereg">Je me pré-inscris</a>
+</div>
+
+<header class="entete">
+  <div class="conteneur">
+    <a href="#" class="logo" aria-label="ESETEC – Accueil"><img src="images/logo.png" alt="ESETEC" width="111" height="58"></a>
+    <button class="burger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
+    <nav class="nav" id="nav" aria-label="Menu principal">
+      <a href="#" aria-current="page">Accueil</a>
+      <a href="https://educ.esetec.ci/apropos">Présentation</a>
+      <div class="deroulant">
+        <button class="menu-btn" aria-expanded="false">Nos formations
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m6 9 6 6 6-6"/></svg></button>
+        <div class="sous-menu">
+          <a href="#formations">BTS</a>
+          <a href="#formations">Classes prépas</a>
+          <a href="https://lproingenieur.esetec.ci/">Licence pro</a>
+          <a href="#formations">Ingénieurs – Masters</a>
+          <a href="#formations">Concours</a>
+          <a href="https://esetec.online/login/index.php">Cours à distance</a>
+        </div>
+      </div>
+      <a href="#hebergement">Hébergement</a>
+      <a href="https://educ.esetec.ci/mediatheques">Médiathèque</a>
+      <a href="#contact">Contact</a>
+      <a href="https://educ.esetec.ci/formulairereg" class="btn">Pré-inscription</a>
+    </nav>
+  </div>
+</header>
+
+<main id="contenu">
+  <section class="heros" aria-label="Présentation">
+    <div class="diapos" aria-hidden="true">
+      <div class="active" style="background-image:url(images/campus.jpg)"></div>
+      <div style="background-image:url(images/campus3.jpg)"></div>
+      <div style="background-image:url(images/campus2.jpg)"></div>
+    </div>
+    <svg class="etoile" aria-hidden="true"><use href="#etoile"/></svg>
+    <div class="conteneur">
+      <span class="badge apparait" style="animation-delay:.1s">★ Les forces unies pour la formation de l'élite</span>
+      <h1 id="titre-heros" data-or="formation,de,qualité">Un cadre idéal pour une formation de qualité</h1>
+      <div class="machine apparait" style="animation-delay:1.1s" aria-live="off">Formez-vous en <span class="tape"></span><span class="curseur"></span></div>
+      <p class="intro apparait" style="animation-delay:1.3s">Du BTS au cycle ingénieur, construisez votre avenir à l'ESETEC : un campus sécurisé avec hébergement, et des universités partenaires en Côte d'Ivoire et en France.</p>
+      <div class="actions apparait" style="animation-delay:1.5s">
+        <a href="#formations" class="btn btn-rouge">Découvrir nos formations <svg width="18" height="18"><use href="#fleche"/></svg></a>
+        <a href="https://educ.esetec.ci/images/galeries/AdmisPrepas_ESETEC_2026.pdf" class="btn btn-contour">Résultats Prépas 2026</a>
+      </div>
+    </div>
+    <div class="points-diapo" role="group" aria-label="Choisir une photo">
+      <button class="active" aria-label="Photo 1"></button><button aria-label="Photo 2"></button><button aria-label="Photo 3"></button>
+    </div>
+    <a href="#rapides" class="souris" aria-label="Défiler vers le bas"></a>
+  </section>
+
+  <div class="rapides" id="rapides">
+    <div class="conteneur grille">
+      <a class="carte-rapide revele" href="https://new.esetec.ci/index.php/Main/candidature_prepa">
+        <span class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M9 14h6M9 18h4"/></svg></span>
+        <span><strong>Candidature Prépas</strong><small>Déposez votre dossier en ligne</small></span>
+        <svg class="fleche" width="20" height="20"><use href="#fleche"/></svg>
+      </a>
+      <a class="carte-rapide revele" style="--d:.12s" href="https://educ.esetec.ci/images/galeries/Jury5_PREPAS_2026.pdf">
+        <span class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="5"/><path d="m8.5 12.5-1.5 8.5 5-3 5 3-1.5-8.5"/></svg></span>
+        <span><strong>Résultats jurys Prépas 2026</strong><small>Consultez la liste des admis</small></span>
+        <svg class="fleche" width="20" height="20"><use href="#fleche"/></svg>
+      </a>
+      <a class="carte-rapide revele" style="--d:.24s" href="https://educ.esetec.ci/formulairereg">
+        <span class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></svg></span>
+        <span><strong>Pré-inscription</strong><small>Rentrée 2026-2027</small></span>
+        <svg class="fleche" width="20" height="20"><use href="#fleche"/></svg>
+      </a>
+    </div>
+  </div>
+
+  <section class="formations" id="formations">
+    <div class="conteneur">
+      <div class="titre-section revele">
+        <span class="etiquette">Nos formations</span>
+        <h2>Un parcours adapté à chaque ambition</h2>
+        <p>Du premier diplôme du supérieur jusqu'au niveau ingénieur, choisissez la formation qui vous ressemble.</p>
+      </div>
+      <div class="grille">
+        <article class="carte revele">
+          <span class="niveau">Bac+2</span>
+          <span class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg></span>
+          <h3>BTS</h3>
+          <p>Brevet de Technicien Supérieur : une formation professionnalisante pour entrer rapidement dans la vie active.</p>
+          <a class="lien" href="https://educ.esetec.ci/services">En savoir plus <svg width="16" height="16"><use href="#fleche"/></svg></a>
+        </article>
+        <article class="carte revele" style="--d:.1s">
+          <span class="niveau">Concours</span>
+          <span class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M8 7h8M8 11h6"/></svg></span>
+          <h3>Classes prépas</h3>
+          <p>Une préparation intensive aux concours d'entrée des grandes écoles d'ingénieurs.</p>
+          <a class="lien" href="https://new.esetec.ci/index.php/Main/candidature_prepa">Candidater <svg width="16" height="16"><use href="#fleche"/></svg></a>
+        </article>
+        <article class="carte revele" style="--d:.2s">
+          <span class="niveau">Bac+3</span>
+          <span class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10 12 5 2 10l10 5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg></span>
+          <h3>Licence professionnelle</h3>
+          <p>Un diplôme de niveau Bac+3 alliant théorie et pratique en entreprise.</p>
+          <a class="lien" href="https://lproingenieur.esetec.ci/">En savoir plus <svg width="16" height="16"><use href="#fleche"/></svg></a>
+        </article>
+        <article class="carte revele">
+          <span class="niveau">Bac+5</span>
+          <span class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2 3 7l9 5 9-5z"/><path d="m3 12 9 5 9-5M3 17l9 5 9-5"/></svg></span>
+          <h3>Ingénieurs – Masters</h3>
+          <p>Des cycles longs menés avec nos universités et écoles partenaires en Côte d'Ivoire et en France.</p>
+          <a class="lien" href="https://lproingenieur.esetec.ci/">En savoir plus <svg width="16" height="16"><use href="#fleche"/></svg></a>
+        </article>
+        <article class="carte revele" style="--d:.1s">
+          <span class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></span>
+          <h3>Concours</h3>
+          <p>Un accompagnement méthodique pour réussir les concours d'entrée aux grandes écoles.</p>
+          <a class="lien" href="https://educ.esetec.ci/services">En savoir plus <svg width="16" height="16"><use href="#fleche"/></svg></a>
+        </article>
+        <article class="carte revele" style="--d:.2s">
+          <span class="niveau">En ligne</span>
+          <span class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span>
+          <h3>Cours à distance</h3>
+          <p>Suivez vos cours où que vous soyez grâce à notre plateforme d'apprentissage en ligne.</p>
+          <a class="lien" href="https://esetec.online/login/index.php">Accéder à la plateforme <svg width="16" height="16"><use href="#fleche"/></svg></a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="hebergement" id="hebergement">
+    <div class="conteneur">
+      <div class="heb-visuel revele">
+        <img src="images/hebergement1.jpg" alt="Bâtiments des dortoirs sur le campus de l'ESETEC" loading="lazy">
+        <div class="heb-badge"><span class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5z"/><path d="m9 12 2 2 4-4"/></svg></span><span><strong>Campus sécurisé</strong><small>Conciergerie &amp; infirmerie</small></span></div>
+        <div class="heb-badge haut"><span class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6"/></svg></span><span><strong><span class="compteur" data-cible="7">0</span> bâtiments</strong><small>dédiés aux dortoirs</small></span></div>
+      </div>
+      <div>
+        <div class="titre-section revele" style="margin-bottom:0">
+          <span class="etiquette">Hébergement</span>
+          <h2>Vivre et étudier sur un campus universitaire sécurisé</h2>
+          <p>Logé directement sur le campus, vous gagnez du temps, vous étudiez dans le calme et vous profitez de toutes nos infrastructures.</p>
+        </div>
+        <div class="chambres">
+          <div class="chambre revele">
+            <span class="vedette">Confort</span>
+            <h3>Chambre double</h3>
+            <div class="prix">650 000 <small>FCFA / an</small></div>
+            <div class="caution">+ 50 000 FCFA de caution</div>
+            <ul><li>Salle d'eau privée</li><li>Climatiseur</li><li>2 bureaux et 2 chaises</li><li>Placard et rangement individuels</li></ul>
+          </div>
+          <div class="chambre revele" style="--d:.12s">
+            <h3>Chambre à dix</h3>
+            <div class="prix">350 000 <small>FCFA / an</small></div>
+            <div class="caution">+ 50 000 FCFA de caution</div>
+            <ul><li>Un lit par étudiant</li><li>2 salles d'eau</li><li>2 climatiseurs</li><li>Placard et rangement individuels</li></ul>
+          </div>
+        </div>
+        <div class="equipements revele">
+          <span>🍽️ Restaurant</span><span>🩺 Infirmerie</span><span>🛎️ Conciergerie</span><span>🏠 Maison des hôtes</span><span>🏊 Piscine</span><span>⚽ Terrain de football</span><span>🏀 Gymnase</span>
+        </div>
+        <div class="actions revele">
+          <a href="https://educ.esetec.ci/images/galeries/ESETEC_HEBERGEMENT_SCOLARITE.pdf" class="btn btn-rouge">Tarifs scolarité &amp; hébergement <svg width="18" height="18"><use href="#fleche"/></svg></a>
+          <a href="https://educ.esetec.ci/images/galeries/ESETEC_HEBERGEMENT_SCOLARITE_NONRESIDENT.pdf" class="btn btn-marine">Tarifs non-résidents</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="parcours">
+    <svg class="etoile" style="right:-120px;opacity:.06" aria-hidden="true"><use href="#etoile"/></svg>
+    <div class="conteneur">
+      <div class="titre-section centre revele">
+        <span class="etiquette">Votre parcours</span>
+        <h2>Du Bac au diplôme d'ingénieur</h2>
+        <p>À l'ESETEC, chaque étape vous prépare à la suivante.</p>
+      </div>
+      <ol class="etapes" id="etapes">
+        <li class="etape revele" style="--d:.2s"><div class="rond">1</div><span class="bac">Bac</span><h3>Admission</h3><p>Pré-inscription en ligne et étude du dossier.</p></li>
+        <li class="etape revele" style="--d:.6s"><div class="rond">2</div><span class="bac">Bac+2</span><h3>BTS ou Prépas</h3><p>Un premier diplôme ou la préparation aux concours.</p></li>
+        <li class="etape revele" style="--d:1s"><div class="rond">3</div><span class="bac">Bac+3</span><h3>Licence pro</h3><p>Se spécialiser et s'ouvrir au monde professionnel.</p></li>
+        <li class="etape revele" style="--d:1.4s"><div class="rond">4</div><span class="bac">Bac+5</span><h3>Ingénieur – Master</h3><p>Avec nos universités et écoles partenaires.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="pourquoi">
+    <div class="conteneur">
+      <div class="photos revele">
+        <img src="images/campus2.jpg" alt="Étudiants de l'ESETEC sur le campus" loading="lazy">
+        <img src="images/campus3.jpg" alt="Étudiants et encadrants de l'ESETEC" loading="lazy">
+        <img src="images/actu_SOTRA.jpg" alt="Sortie des étudiants de l'ESETEC" loading="lazy">
+      </div>
+      <div>
+        <div class="titre-section revele" style="margin-bottom:30px">
+          <span class="etiquette">Pourquoi l'ESETEC</span>
+          <h2>Une école tournée vers votre réussite</h2>
+        </div>
+        <ul class="points">
+          <li class="revele"><span class="puce"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h12"/></svg></span><div><strong>Un parcours complet</strong><span>Du BTS au cycle ingénieur, sans changer d'établissement.</span></div></li>
+          <li class="revele" style="--d:.1s"><span class="puce"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span><div><strong>Des partenaires reconnus</strong><span>Universités et grandes écoles en Côte d'Ivoire et en France.</span></div></li>
+          <li class="revele" style="--d:.2s"><span class="puce"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6"/></svg></span><div><strong>Un campus complet</strong><span>Dortoirs, restaurant, infirmerie, piscine, terrain de football et gymnase.</span></div></li>
+          <li class="revele" style="--d:.3s"><span class="puce"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span><div><strong>Apprendre aussi à distance</strong><span>Une plateforme en ligne pour suivre les cours à son rythme.</span></div></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="partenaires" aria-labelledby="titre-partenaires">
+    <h2 id="titre-partenaires">Ils nous font confiance – nos partenaires académiques</h2>
+    <div class="defilant">
+      <div class="piste" id="piste">
+        <a href="https://w.univ-fhb.edu.ci"><img src="images/p-cocody.png" alt="Université Félix Houphouët-Boigny"></a>
+        <a href="https://univ-ao.edu.ci"><img src="images/p-ubouake.png" alt="Université Alassane Ouattara de Bouaké"></a>
+        <a href="https://esatic.ci"><img src="images/p-esatic.png" alt="ESATIC"></a>
+        <a href="https://www.2ie-edu.org"><img src="images/p-2ie.png" alt="Institut 2iE"></a>
+        <a href="https://www.univ-poitiers.fr"><img src="images/p-univercitepoitier.png" alt="Université de Poitiers"></a>
+        <a href="https://www.univ-larochelle.fr"><img src="images/p-larochelle.png" alt="La Rochelle Université"></a>
+        <a href="https://www.gr-instec.net"><img src="images/p-instec.png" alt="Groupe INSTEC"></a>
+      </div>
+    </div>
+  </section>
+
+  <div class="appel">
+    <div class="conteneur">
+      <div class="boite revele">
+        <svg class="etoile" aria-hidden="true"><use href="#etoile"/></svg>
+        <div>
+          <h2>La rentrée 2026-2027, c'est le 1er octobre.</h2>
+          <p>Les pré-inscriptions sont ouvertes : réservez votre place dès maintenant.</p>
+        </div>
+        <a href="https://educ.esetec.ci/formulairereg" class="btn btn-rouge">Je me pré-inscris <svg width="18" height="18"><use href="#fleche"/></svg></a>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="pied" id="contact">
+  <div class="conteneur grille">
+    <div>
+      <span class="logo-pied"><img src="images/logo.png" alt="ESETEC"></span>
+      <p>Les forces unies pour la formation de l'élite.</p>
+      <div class="reseaux">
+        <a href="https://www.facebook.com/share/1J1Ph3W44K/" aria-label="Facebook"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v2H8v4h2v8h4v-8h3l1-4h-4V8z"/></svg></a>
+        <a href="https://www.tiktok.com/@esetec_ci" aria-label="TikTok"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M16 3c.3 2.3 1.8 3.9 4 4v3.2c-1.5 0-2.9-.4-4-1.2V15a6 6 0 1 1-6-6v3.3a2.7 2.7 0 1 0 2.7 2.7V3z"/></svg></a>
+        <a href="https://x.com/esetecD" aria-label="X"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.8 3h3.3l-7.2 8.2L22.4 21h-6.6l-5.2-6.8L4.7 21H1.4l7.7-8.8L1 3h6.8l4.7 6.2zm-1.2 16h1.8L7.5 4.9H5.5z"/></svg></a>
+        <a href="https://youtu.be/msG8pwgiyUI" aria-label="YouTube"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M23 7.5a3 3 0 0 0-2.1-2.1C19 5 12 5 12 5s-7 0-8.9.4A3 3 0 0 0 1 7.5 31 31 0 0 0 .6 12 31 31 0 0 0 1 16.5a3 3 0 0 0 2.1 2.1C5 19 12 19 12 19s7 0 8.9-.4a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .4-4.5 31 31 0 0 0-.4-4.5zM9.8 15V9l5.2 3z"/></svg></a>
+      </div>
+    </div>
+    <div>
+      <h3>Formations</h3>
+      <ul>
+        <li><a href="#formations">BTS</a></li>
+        <li><a href="#formations">Classes prépas</a></li>
+        <li><a href="https://lproingenieur.esetec.ci/">Licence pro &amp; Ingénieurs</a></li>
+        <li><a href="https://esetec.online/login/index.php">Cours à distance</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Liens utiles</h3>
+      <ul>
+        <li><a href="https://educ.esetec.ci/apropos">Présentation</a></li>
+        <li><a href="https://educ.esetec.ci/formulairereg">Pré-inscription</a></li>
+        <li><a href="#hebergement">Hébergement</a></li>
+        <li><a href="https://educ.esetec.ci/reclamations">Réclamations</a></li>
+        <li><a href="https://educ.esetec.ci/mediatheques">Médiathèque</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Contact</h3>
+      <ul>
+        <li><a href="mailto:esetec@esetec.ci">esetec@esetec.ci</a></li>
+        <li><a href="tel:+2250707037004">(+225) 07 07 037 004</a></li>
+        <li><a href="tel:+2250757962890">(+225) 07 57 962 890</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="conteneur bas">© 2026 ESETEC – Tous droits réservés</div>
+</footer>
+
+<script>
+const calme = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* Titre : les mots apparaissent un par un */
+const h1 = document.getElementById('titre-heros');
+const enOr = h1.dataset.or.split(',');
+h1.innerHTML = h1.textContent.trim().split(' ').map((m, i) =>
+  `<span class="mot${enOr.includes(m) ? ' or' : ''}" style="animation-delay:${.25 + i * .08}s">${m}</span>`).join(' ');
+
+/* Machine à écrire */
+const mots = ['BTS', 'Classes prépas', 'Licence professionnelle', 'Cycle ingénieur', 'Master', 'Cours à distance'];
+const tape = document.querySelector('.tape');
+if (calme) tape.textContent = mots[0];
+else {
+  let i = 0, n = 0, efface = false;
+  (function ecrire() {
+    const mot = mots[i];
+    tape.textContent = mot.slice(0, n);
+    if (!efface && n < mot.length) { n++; setTimeout(ecrire, 85); }
+    else if (!efface) { efface = true; setTimeout(ecrire, 1800); }
+    else if (n > 0) { n--; setTimeout(ecrire, 40); }
+    else { efface = false; i = (i + 1) % mots.length; setTimeout(ecrire, 300); }
+  })();
+}
+
+/* Diaporama du héros */
+const diapos = document.querySelectorAll('.diapos div'), puces = document.querySelectorAll('.points-diapo button');
+let actuelle = 0, minuteur;
+function montrer(k) {
+  diapos[actuelle].classList.remove('active'); puces[actuelle].classList.remove('active');
+  actuelle = k; diapos[k].classList.add('active'); puces[k].classList.add('active');
+}
+function lancer() { if (!calme) minuteur = setInterval(() => montrer((actuelle + 1) % diapos.length), 6000); }
+puces.forEach((p, k) => p.addEventListener('click', () => { clearInterval(minuteur); montrer(k); lancer(); }));
+lancer();
+
+/* Apparition au défilement */
+const obs = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('vu'); obs.unobserve(e.target); } }), { threshold: .15 });
+document.querySelectorAll('.revele, #etapes').forEach(el => obs.observe(el));
+
+/* Compteurs animés */
+const obsC = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return; obsC.unobserve(e.target);
+  const cible = +e.target.dataset.cible, t0 = performance.now();
+  (function pas(t) { const k = Math.min(1, (t - t0) / 1500); e.target.textContent = Math.round(cible * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(pas); })(t0);
+}), { threshold: .5 });
+document.querySelectorAll('.compteur').forEach(c => calme ? c.textContent = c.dataset.cible : obsC.observe(c));
+
+/* Logos partenaires : on duplique la liste pour un défilement sans fin */
+const piste = document.getElementById('piste');
+piste.innerHTML += piste.innerHTML.replace(/<a /g, '<a aria-hidden="true" tabindex="-1" ');
+
+/* En-tête qui se resserre au défilement */
+const entete = document.querySelector('.entete');
+addEventListener('scroll', () => entete.classList.toggle('defile', scrollY > 40), { passive: true });
+
+/* Menu mobile et sous-menu */
+const burger = document.querySelector('.burger'), nav = document.getElementById('nav');
+burger.addEventListener('click', () => { const o = nav.classList.toggle('ouvert'); burger.setAttribute('aria-expanded', o); burger.setAttribute('aria-label', o ? 'Fermer le menu' : 'Ouvrir le menu'); });
+document.querySelectorAll('.menu-btn').forEach(b => b.addEventListener('click', () => { const o = b.parentElement.classList.toggle('ouvert'); b.setAttribute('aria-expanded', o); }));
+nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => { nav.classList.remove('ouvert'); burger.setAttribute('aria-expanded', false); }));
+document.addEventListener('click', e => { if (!e.target.closest('.deroulant')) document.querySelectorAll('.deroulant.ouvert').forEach(d => { d.classList.remove('ouvert'); d.querySelector('.menu-btn').setAttribute('aria-expanded', false); }); });
+</script>
+</body>
+</html>
