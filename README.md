@@ -28,6 +28,6 @@ Maquette non officielle, réalisée en HTML, CSS et JavaScript, **sans framework
 
 ## Vidéo de présentation
 
-[▶ Regarder la vidéo (1 min 05)](presentation/Presentation-ESETEC-KOFFI-Williams-Evrard-Roxan.mp4) – présentation du projet par KOFFI Williams Evrard Roxan (IGL 3), avec voix off.
+[▶ Regarder la vidéo (1 min 07)](presentation/Presentation-ESETEC-KOFFI-Williams-Evrard-Roxan.mp4) – présentation du projet par KOFFI Williams Evrard Roxan (IGL 3), avec voix off.
 
 Livrable complet (site + vidéo) : [`livrable/KOFFI-Williams-Evrard-Roxan.zip`](livrable/KOFFI-Williams-Evrard-Roxan.zip)
