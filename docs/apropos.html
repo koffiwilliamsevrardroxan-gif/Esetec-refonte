@@ -535,6 +535,43 @@ td.a-completer{display:table-cell}
 .note-tarifs{margin-top:16px;font-size:14px;color:var(--texte-doux,#5B6478)}
 @media (max-width:900px){.directeur .conteneur{grid-template-columns:1fr;gap:40px}.portrait{max-width:340px;margin:0 auto}.chiffres .grille{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:480px){.chiffres .grille{grid-template-columns:1fr}.maquette figcaption{position:static;margin-top:10px}}
+.portrait{aspect-ratio:4/3!important}
+.directeur .conteneur{grid-template-columns:minmax(0,480px) 1fr}
+.citation p{margin:0 0 14px;font-size:17px}
+.lmd{padding-top:0}
+.lmd-boite{display:flex;gap:24px;align-items:flex-start;padding:30px 34px;border-radius:22px;background:#fff;box-shadow:0 14px 34px rgba(15,40,90,.08)}
+.lmd-boite .ico-or{flex:none;width:56px;height:56px;border-radius:16px;display:grid;place-items:center}
+.lmd-boite p{margin:0;line-height:1.75}
+.sous-titre{font-size:18px;margin:0 0 22px;color:var(--primaire)}
+.conditions{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.condition{padding:28px;border-radius:20px;background:#fff;box-shadow:0 14px 34px rgba(15,40,90,.08)}
+.condition .ico-or{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;margin-bottom:16px}
+.condition h4{font:700 20px "Playfair Display",serif;margin:0 0 8px;color:var(--primaire)}
+.condition p{margin:0;color:var(--texte-doux,#5B6478)}
+.chiffre .val small{font-size:22px}
+.onglets{display:flex;justify-content:center;gap:8px;margin:0 auto 30px;padding:6px;border-radius:999px;background:#EEF3FD;width:max-content;max-width:100%;flex-wrap:wrap}
+.onglets button{border:0;background:none;padding:12px 24px;border-radius:999px;font:600 15px Inter,sans-serif;color:var(--primaire);cursor:pointer;transition:.3s}
+.onglets button[aria-selected=true]{background:linear-gradient(135deg,var(--primaire),var(--primaire-2));color:#fff;box-shadow:0 8px 20px rgba(15,61,145,.25)}
+.panneau{display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:center}
+.panneau[hidden]{display:none}
+.panneau:not([hidden]){animation:apparait .5s ease}
+@keyframes apparait{from{opacity:0;transform:translateY(12px)}}
+.photo-campus{position:relative;border-radius:22px;border:8px solid #fff;box-shadow:0 24px 50px rgba(15,40,90,.16);aspect-ratio:16/10;overflow:hidden}
+.photo-campus img{width:100%;height:100%;object-fit:cover}
+.liste-campus{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.liste-campus li{padding:16px 18px;border-radius:14px;background:#fff;border:1px solid var(--ligne-2);box-shadow:0 6px 16px rgba(15,40,90,.05);font-weight:500;display:flex;align-items:center;gap:10px}
+.liste-campus b{font:800 26px "Playfair Display",serif;color:var(--or-fonce)}
+.liste-campus li:not(:has(b))::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--or-degrade)}
+.tarifs{min-width:820px}
+.tarifs td,.tarifs th{vertical-align:middle}
+.tarifs td small{display:block;font-size:12px;color:var(--texte-doux,#5B6478)}
+.tarifs .cat{background:#F4F7FE;color:var(--primaire);font-weight:700;text-align:left!important;border-top:1px solid var(--ligne-2);padding:16px 22px;width:150px}
+.tarifs .cat small{display:block;font-weight:400}
+.tarifs tr.debut>*{border-top:3px solid var(--or)}
+.tarifs td:first-of-type,.tarifs thead th:nth-child(2){text-align:left!important;font-weight:600}
+.heb-tab{max-width:560px;margin:28px auto 0}.heb-tab .tarifs{min-width:0}
+@media (max-width:900px){.conditions{grid-template-columns:1fr}.panneau{grid-template-columns:1fr}}
+@media (max-width:480px){.liste-campus{grid-template-columns:1fr}.lmd-boite{flex-direction:column;padding:24px}}
 </style>
 </head>
 <body>
@@ -589,17 +626,47 @@ td.a-completer{display:table-cell}
 
   <section class="directeur">
     <div class="conteneur">
-      <div class="portrait revele">
-        <!-- Remplacer par : <img src="images/directeur.jpg" alt="Le Directeur de l'ESETEC"> -->
-        <div class="a-completer" style="height:100%;border-radius:16px">Photo du Directeur<br>(images/directeur.jpg)</div>
-      </div>
+      <figure class="portrait revele">
+        <img src="images/directeur.jpg" alt="Professeur GBAHA Prosper, Directeur Général de l'ESETEC, à son bureau" loading="lazy">
+      </figure>
       <div class="revele">
         <div class="titre-section" style="margin-bottom:0">
-          <span class="etiquette">Mot du Directeur</span>
+          <span class="etiquette">Mot du Directeur Général</span>
           <h2>Bienvenue à l'<em class="dore">ESETEC</em></h2>
         </div>
-        <blockquote class="citation"><em class="a-completer">Texte du mot du Directeur à coller ici.</em></blockquote>
-        <div class="signature"><strong><span class="a-completer">Nom du Directeur</span></strong><small>Directeur Général</small></div>
+        <blockquote class="citation">
+          <p>La marginalisation des pays en développement est le fait de leur difficulté d'accès à une formation qualifiante de qualité, de leur important retard de connaissances et de leur manque de ressources humaines capables de s'adapter à un monde en perpétuelle évolution. Une solidarité Nord-Sud plus importante et plus efficace pourrait certainement réduire le déséquilibre existant.</p>
+          <p>Face à cette situation, un groupe d'enseignants, de professionnels et d'experts spécialistes de l'enseignement supérieur technique et commercial public ont mutualisé leur savoir-faire et leur expérience pour créer en <strong>2002</strong> une nouvelle école de type universitaire technologique.</p>
+        </blockquote>
+        <div class="signature"><strong>Professeur GBAHA Prosper</strong><small>Directeur Général</small></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="lmd">
+    <div class="conteneur">
+      <div class="lmd-boite verre revele">
+        <span class="ico-or"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2c3 3 3 17 0 20M12 2c-3 3-3 17 0 20"/></svg></span>
+        <p>L'école s'inscrit dans le système européen <strong>LMD</strong> (Licence, Master, Doctorat) avec un enseignement de qualité soumis à une évaluation internationale, grâce à son réseau de partenaires africains et européens. Elle répond ainsi à des demandes de plus en plus nombreuses, en complémentarité des structures existantes : c'est l'<strong>École Supérieure de l'Enseignement Technique et Commercial (ESETEC)</strong>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="admission">
+    <div class="conteneur">
+      <div class="titre-section revele">
+        <span class="etiquette">Objectifs &amp; admission</span>
+        <h2>Former les <em class="dore">cadres</em> de demain</h2>
+        <p>L'ESETEC a pour objectif de former des cadres supérieurs capables d'apporter des solutions solides pour améliorer et favoriser le développement de la Côte d'Ivoire, de l'Afrique et du monde.</p>
+      </div>
+      <h3 class="sous-titre revele">Pour accéder à l'ESETEC, il faut être titulaire :</h3>
+      <div class="conditions cascade">
+        <div class="condition verre revele"><span class="ico-or"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M9 14h6M9 18h4"/></svg></span>
+          <h4>Du Baccalauréat</h4><p>Enseignement général ou technique, ou équivalent national ou étranger (classes préparatoires aux grandes écoles d'ingénieurs et BTS), sur présentation et étude d'un dossier.</p></div>
+        <div class="condition verre revele"><span class="ico-or"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M22 10 12 5 2 10l10 5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg></span>
+          <h4>D'un BTS, DUT, Licence ou Maîtrise</h4><p>Pour accéder, selon le cas, aux filières de Licences professionnelles, d'ingénieurs et de Masters.</p></div>
+        <div class="condition verre revele"><span class="ico-or"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5z"/><path d="m9 12 2 2 4-4"/></svg></span>
+          <h4>Une sélection rigoureuse</h4><p>Chaque formation a ses propres conditions d'inscription, qui permettent une sélection rigoureuse des candidats.</p></div>
       </div>
     </div>
   </section>
@@ -608,55 +675,87 @@ td.a-completer{display:table-cell}
     <div class="conteneur">
       <div class="titre-section centre revele">
         <span class="etiquette">En chiffres</span>
-        <h2>L'ESETEC en <em class="dore">quelques chiffres</em></h2>
+        <h2>L'ESETEC en <em class="dore">chiffres</em></h2>
       </div>
       <div class="grille cascade">
-        <!-- Pour chaque chiffre : <span class="val"><span class="compteur" data-cible="NOMBRE">0</span></span> -->
-        <div class="chiffre revele"><span class="ico-or"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6"/></svg></span><span class="val"><span class="compteur" data-cible="7">0</span></span><p>bâtiments de dortoirs</p></div>
-        <div class="chiffre revele"><span class="ico-or"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M22 10 12 5 2 10l10 5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg></span><span class="val"><span class="compteur" data-cible="6">0</span></span><p>filières de formation</p></div>
-        <div class="chiffre revele"><span class="ico-or"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="9" cy="7" r="4"/><path d="M2 21v-2a4 4 0 0 1 4-4h6a4 4 0 0 1 4 4v2M16 3a4 4 0 0 1 0 8M22 21v-2a4 4 0 0 0-3-3.9"/></svg></span><span class="val a-completer">?</span><p>Chiffre à compléter</p></div>
-        <div class="chiffre revele"><span class="ico-or"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="8" r="5"/><path d="m8.5 12.5-1.5 8.5 5-3 5 3-1.5-8.5"/></svg></span><span class="val a-completer">?</span><p>Chiffre à compléter</p></div>
+        <div class="chiffre revele"><span class="ico-or"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="9" cy="7" r="4"/><path d="M2 21v-2a4 4 0 0 1 4-4h6a4 4 0 0 1 4 4v2M16 3a4 4 0 0 1 0 8M22 21v-2a4 4 0 0 0-3-3.9"/></svg></span><span class="val"><span class="compteur" data-cible="1507">0</span></span><p>étudiants inscrits</p></div>
+        <div class="chiffre revele"><span class="ico-or"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 20V8M2 14h20v6M22 14v-2a3 3 0 0 0-3-3h-8v5"/><circle cx="6.5" cy="11" r="2"/></svg></span><span class="val"><span class="compteur" data-cible="376">0</span></span><p>lits disponibles</p></div>
+        <div class="chiffre revele"><span class="ico-or"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z"/><path d="M9 3v15M15 6v15"/></svg></span><span class="val"><span class="compteur" data-cible="8.225" data-dec="3">0</span> <small>ha</small></span><p>de superficie</p></div>
+        <div class="chiffre revele"><span class="ico-or"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6"/></svg></span><span class="val"><span class="compteur" data-cible="5400">0</span></span><p>places à terme sur le campus</p></div>
       </div>
     </div>
   </section>
 
-  <section class="maquette">
+  <section class="campus" id="campus">
     <div class="conteneur">
       <div class="titre-section centre revele">
         <span class="etiquette">Le campus</span>
-        <h2>La maquette du <em class="dore">campus</em></h2>
-        <p>Salles de cours, dortoirs, restaurant, infirmerie, piscine, terrain de football et gymnase réunis sur un même site sécurisé.</p>
+        <h2>Le campus de l'<em class="dore">ESETEC</em></h2>
+        <p>En construction sur une superficie de 8,225 hectares, il pourra accueillir 5 400 étudiants dans les années à venir.</p>
       </div>
-      <figure class="revele">
-        <!-- Remplacer par : <div class="visuel"><img src="images/maquette.jpg" alt="Maquette du campus de l'ESETEC" loading="lazy"></div> -->
-        <div class="visuel a-completer">Photo de la maquette (images/maquette.jpg)</div>
-        <figcaption>Campus ESETEC<small>Vue d'ensemble de la maquette</small></figcaption>
-      </figure>
+      <div class="onglets revele" role="tablist" aria-label="Le campus comportera">
+        <button role="tab" aria-selected="true" aria-controls="o-etude" id="t-etude">Cadre d'étude</button>
+        <button role="tab" aria-selected="false" aria-controls="o-heb" id="t-heb">Hébergement</button>
+        <button role="tab" aria-selected="false" aria-controls="o-sport" id="t-sport">Sport</button>
+      </div>
+      <div class="panneau revele" role="tabpanel" id="o-etude" aria-labelledby="t-etude">
+        <div class="photo-campus"><img src="images/etudiants-campus.jpg" alt="Étudiants en tenue sur le campus de l'ESETEC" loading="lazy"></div>
+        <ul class="liste-campus">
+          <li><b>3</b> amphithéâtres</li><li><b>3</b> blocs de classes</li><li><b>2</b> blocs de salles spécialisées</li>
+          <li><b>1</b> bâtiment administratif</li><li><b>1</b> bibliothèque</li><li><b>1</b> business center</li>
+        </ul>
+      </div>
+      <div class="panneau" role="tabpanel" id="o-heb" aria-labelledby="t-heb" hidden>
+        <div class="photo-campus"><img src="images/hebergement1.jpg" alt="Bâtiments des dortoirs" loading="lazy"></div>
+        <ul class="liste-campus">
+          <li><b>7</b> bâtiments de dortoirs</li><li><b>376</b> lits disponibles</li><li>Restaurant</li>
+          <li>Infirmerie</li><li>Conciergerie</li><li>Maison des hôtes</li>
+        </ul>
+      </div>
+      <div class="panneau" role="tabpanel" id="o-sport" aria-labelledby="t-sport" hidden>
+        <div class="photo-campus"><img src="images/campus2.jpg" alt="Le campus de l'ESETEC" loading="lazy"></div>
+        <ul class="liste-campus">
+          <li>Piscine</li><li>Terrain de football</li><li>Gymnase</li>
+        </ul>
+      </div>
     </div>
   </section>
 
-  <section class="montants">
+  <section class="montants" id="frais">
     <div class="conteneur">
       <div class="titre-section centre revele">
         <span class="etiquette">Frais</span>
-        <h2>Tableau des <em class="dore">montants</em></h2>
-        <p>Montants annuels en francs CFA.</p>
+        <h2>Frais d'inscription &amp; de <em class="dore">scolarité</em></h2>
+        <p>Montants en francs CFA, par année.</p>
       </div>
       <div class="tableau-boite revele">
         <table class="tarifs">
-          <thead><tr><th scope="col">Désignation</th><th scope="col">Montant</th></tr></thead>
+          <thead><tr><th scope="col">Catégorie</th><th scope="col">Cycle</th><th scope="col">Inscription</th><th scope="col">1<sup>er</sup> versement</th><th scope="col">2<sup>e</sup> versement</th><th scope="col">3<sup>e</sup> versement</th><th scope="col">Total</th></tr></thead>
           <tbody>
-            <tr class="groupe"><td colspan="2">Scolarité</td></tr>
-            <tr><td class="a-completer">Ligne à compléter</td><td class="a-completer">— FCFA</td></tr>
-            <tr><td class="a-completer">Ligne à compléter</td><td class="a-completer">— FCFA</td></tr>
-            <tr class="groupe"><td colspan="2">Hébergement</td></tr>
-            <tr><td>Chambre double (par an)</td><td class="montant">650 000 FCFA</td></tr>
-            <tr><td>Chambre à dix (par an)</td><td class="montant">350 000 FCFA</td></tr>
-            <tr><td>Caution</td><td class="montant">50 000 FCFA</td></tr>
+            <tr><th scope="rowgroup" rowspan="2" class="cat">Orientés par l'État</th><td>BTS</td><td>150 000</td><td>—</td><td>—</td><td>—</td><td class="montant">150 000</td></tr>
+            <tr><td>Licence</td><td>200 000</td><td>—</td><td>—</td><td>—</td><td class="montant">200 000</td></tr>
+            <tr class="debut"><th scope="rowgroup" rowspan="5" class="cat">Non orientés <small>(privés)</small></th><td>Prépas <small>(toutes filières)</small></td><td>300 000</td><td>800 000<small>à l'inscription</small></td><td>800 000<small>30 novembre</small></td><td>600 000<small>31 janvier</small></td><td class="montant">2 500 000</td></tr>
+            <tr><td>BTS tertiaires</td><td>150 000</td><td>110 000<small>à l'inscription</small></td><td>100 000<small>31 janvier</small></td><td>100 000<small>31 mars</small></td><td class="montant">460 000</td></tr>
+            <tr><td>BTS industriels</td><td>150 000</td><td>200 000<small>à l'inscription</small></td><td>110 000<small>31 janvier</small></td><td>100 000<small>31 mars</small></td><td class="montant">560 000</td></tr>
+            <tr><td>Licence</td><td>300 000</td><td>250 000<small>à l'inscription</small></td><td>250 000<small>31 janvier</small></td><td>150 000<small>31 mars</small></td><td class="montant">950 000</td></tr>
+            <tr><td>Ingénieur</td><td>300 000</td><td>600 000<small>à l'inscription</small></td><td>500 000<small>31 janvier</small></td><td>400 000<small>31 mars</small></td><td class="montant">1 800 000</td></tr>
           </tbody>
         </table>
       </div>
-      <p class="note-tarifs">Détail complet : <a href="https://educ.esetec.ci/images/galeries/ESETEC_HEBERGEMENT_SCOLARITE.pdf">tarifs résidents (PDF)</a> · <a href="https://educ.esetec.ci/images/galeries/ESETEC_HEBERGEMENT_SCOLARITE_NONRESIDENT.pdf">tarifs non-résidents (PDF)</a></p>
+      <div class="tableau-boite revele heb-tab">
+        <table class="tarifs">
+          <thead><tr><th scope="col">Hébergement</th><th scope="col">Montant</th></tr></thead>
+          <tbody>
+            <tr><td>Chambre double (par an)</td><td class="montant">650 000</td></tr>
+            <tr><td>Chambre à dix (par an)</td><td class="montant">350 000</td></tr>
+            <tr><td>Caution</td><td class="montant">50 000</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="actions centre revele" style="justify-content:center;margin-top:28px">
+        <a href="https://educ.esetec.ci/images/galeries/ESETEC_HEBERGEMENT_SCOLARITE.pdf" class="btn btn-or">Télécharger les frais (PDF) <svg width="18" height="18"><use href="#fleche"/></svg></a>
+        <a href="https://educ.esetec.ci/images/galeries/ESETEC_HEBERGEMENT_SCOLARITE_NONRESIDENT.pdf" class="btn btn-verre">Frais non-résidents</a>
+      </div>
     </div>
   </section>
 
@@ -737,9 +836,9 @@ document.querySelectorAll('.verre').forEach(c => c.addEventListener('pointermove
 const obsC = new IntersectionObserver(es => es.forEach(e => {
   if (!e.isIntersecting) return; obsC.unobserve(e.target);
   const cible = +e.target.dataset.cible, t0 = performance.now();
-  (function pas(t) { const p = Math.min(1, (t - t0) / 1600); e.target.textContent = Math.round(cible * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(pas); })(t0);
+  (function pas(t) { const p = Math.min(1, (t - t0) / 1600); const v = cible * (1 - Math.pow(1 - p, 3)), d = +(e.target.dataset.dec || 0); e.target.textContent = d ? v.toFixed(d).replace('.', ',') : Math.round(v).toLocaleString('fr-FR'); if (p < 1) requestAnimationFrame(pas); })(t0);
 }), { threshold: .5 });
-document.querySelectorAll('.compteur').forEach(c => calme ? c.textContent = c.dataset.cible : obsC.observe(c));
+document.querySelectorAll('.compteur').forEach(c => calme ? c.textContent = (+c.dataset.cible).toLocaleString('fr-FR', { minimumFractionDigits: +(c.dataset.dec || 0) }) : obsC.observe(c));
 
 
 /* 9. En-tête */
@@ -756,6 +855,12 @@ burger.addEventListener('click', () => { const o = nav.classList.toggle('ouvert'
 document.querySelectorAll('.menu-btn').forEach(b => b.addEventListener('click', () => { const o = b.parentElement.classList.toggle('ouvert'); b.setAttribute('aria-expanded', o); }));
 nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => { nav.classList.remove('ouvert'); burger.setAttribute('aria-expanded', false); }));
 document.addEventListener('click', e => { if (!e.target.closest('.deroulant')) document.querySelectorAll('.deroulant.ouvert').forEach(d => { d.classList.remove('ouvert'); d.querySelector('.menu-btn').setAttribute('aria-expanded', false); }); });
+
+/* 12. Onglets du campus */
+const onglets = document.querySelectorAll('[role=tab]');
+onglets.forEach(o => o.addEventListener('click', () => onglets.forEach(x => {
+  const actif = x === o; x.setAttribute('aria-selected', actif); document.getElementById(x.getAttribute('aria-controls')).hidden = !actif;
+})));
 </script>
 </body>
 </html>
