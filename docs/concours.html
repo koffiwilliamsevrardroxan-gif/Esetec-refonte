@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Concours des grandes écoles | ESETEC</title>
-<meta name="description" content="Concours accessibles après les prépas de l'ESETEC : ENSEA, INP-HB, École Centrale Casablanca, EG@. Présentation et liens vers les sites officiels.">
+<meta name="description" content="Concours accessibles après les prépas de l'ESETEC : ENSEA, INP-HB, ESATIC, École Centrale Casablanca, École polytechnique, EG@. Présentation et liens vers les sites officiels.">
 <meta name="theme-color" content="#0F3D91">
 <link rel="icon" href="images/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -723,7 +723,17 @@ td.a-completer{display:table-cell}
 .bloc-prepa h3{margin:0 0 6px;font:700 22px "Playfair Display",serif;color:var(--primaire)}
 .bloc-prepa p{margin:0;color:var(--texte-doux,#5B6478)}
 .bloc-prepa>div{flex:1}
-@media (max-width:800px){.grille-ecoles{grid-template-columns:1fr}.bloc-prepa{flex-direction:column;align-items:flex-start}}
+@media (max-width:800px){.bloc-prepa{flex-direction:column;align-items:flex-start}}
+.grille-ecoles{grid-template-columns:repeat(3,1fr)}
+.visuel-ecole{aspect-ratio:16/10;background:#fff;border-bottom:1px solid var(--ligne-2)}
+.visuel-ecole::after{display:none}
+.visuel-ecole img{position:static;width:auto;height:auto;max-width:62%;max-height:68%;object-fit:contain;filter:drop-shadow(0 8px 16px rgba(15,40,90,.12))}
+.visuel-ecole.photo img{max-width:82%;max-height:80%;border-radius:14px;border:5px solid #fff;box-shadow:0 12px 28px rgba(15,40,90,.2);filter:none}
+.ecole:hover .visuel-ecole img{transform:scale(1.07)}
+.visuel-ecole::before{content:"";position:absolute;inset:14px;border-radius:16px;border:1px dashed rgba(201,151,28,.45);pointer-events:none}
+.corps-ecole h3{font-size:24px}
+@media (max-width:1000px){.grille-ecoles{grid-template-columns:1fr 1fr}}
+@media (max-width:640px){.grille-ecoles{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -784,29 +794,39 @@ td.a-completer{display:table-cell}
       </div>
       <div class="grille-ecoles cascade">
         <article class="ecole verre revele">
-          <div class="visuel-ecole" style="--drapeau:linear-gradient(90deg,#F77F00 0 33.3%,#fff 0 66.6%,#009E60 0)">
-            <span class="sigle-fond" aria-hidden="true">ENSEA</span>
-            <img src="images/ecole-ensea.jpg" alt="Campus École Nationale Supérieure de Statistique et d'Économie Appliquée" loading="lazy" onerror="this.remove()">
-            <span class="drapeau" title="Côte d'Ivoire"></span>
+          <div class="visuel-ecole photo">
+            <img src="images/ecole-ensea.jpg" alt="Entrée de École Nationale Supérieure de Statistique et d'Économie Appliquée" loading="lazy">
+            <span class="drapeau" style="--drapeau:linear-gradient(90deg,#F77F00 0 33.3%,#fff 0 66.6%,#009E60 0)" title="Côte d'Ivoire"></span>
           </div>
           <div class="corps-ecole">
             <span class="lieu"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>Abidjan, Côte d'Ivoire</span>
             <h3>ENSEA</h3><p class="nom-long">École Nationale Supérieure de Statistique et d'Économie Appliquée</p>
-            <p>Grande école de statistique et d'économie : concours ISE (ingénieur statisticien économiste) et AS (analyste statisticien).</p>
+            <p>La grande école de la statistique et de l'économie : elle forme ingénieurs statisticiens économistes (concours ISE) et analystes statisticiens (concours AS).</p>
             <a class="btn btn-or visite" href="https://ensea.ed.ci" target="_blank" rel="noopener">Visiter le site <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3h7v7M10 14 21 3M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5"/></svg></a><small class="domaine">ensea.ed.ci</small>
           </div>
         </article>
         <article class="ecole verre revele">
-          <div class="visuel-ecole" style="--drapeau:linear-gradient(90deg,#F77F00 0 33.3%,#fff 0 66.6%,#009E60 0)">
-            <span class="sigle-fond" aria-hidden="true">INP-HB</span>
-            <img src="images/ecole-inphb.jpg" alt="Campus Institut National Polytechnique Félix Houphouët-Boigny" loading="lazy" onerror="this.remove()">
-            <span class="drapeau" title="Côte d'Ivoire"></span>
+          <div class="visuel-ecole">
+            <img src="images/ecole-inphb.jpg" alt="Logo INP-HB" loading="lazy">
+            <span class="drapeau" style="--drapeau:linear-gradient(90deg,#F77F00 0 33.3%,#fff 0 66.6%,#009E60 0)" title="Côte d'Ivoire"></span>
           </div>
           <div class="corps-ecole">
             <span class="lieu"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>Yamoussoukro, Côte d'Ivoire</span>
             <h3>INP-HB</h3><p class="nom-long">Institut National Polytechnique Félix Houphouët-Boigny</p>
-            <p>Le grand pôle polytechnique ivoirien : concours d'entrée en cycle ingénieur après les classes préparatoires.</p>
+            <p>Le grand pôle polytechnique ivoirien, qui regroupe plusieurs écoles d'ingénieurs. Son concours ingénieur est ouvert aux élèves de classes préparatoires.</p>
             <a class="btn btn-or visite" href="https://inphb.edu.ci" target="_blank" rel="noopener">Visiter le site <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3h7v7M10 14 21 3M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5"/></svg></a><small class="domaine">inphb.edu.ci</small>
+          </div>
+        </article>
+        <article class="ecole verre revele">
+          <div class="visuel-ecole">
+            <img src="images/ecole-esatic.png" alt="Logo ESATIC" loading="lazy">
+            <span class="drapeau" style="--drapeau:linear-gradient(90deg,#F77F00 0 33.3%,#fff 0 66.6%,#009E60 0)" title="Côte d'Ivoire"></span>
+          </div>
+          <div class="corps-ecole">
+            <span class="lieu"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>Abidjan, Côte d'Ivoire</span>
+            <h3>ESATIC</h3><p class="nom-long">École Supérieure Africaine des TIC</p>
+            <p>École publique dédiée aux technologies de l'information et de la communication : réseaux, télécommunications, informatique. Entrée sur concours.</p>
+            <a class="btn btn-or visite" href="https://esatic.ci" target="_blank" rel="noopener">Visiter le site <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3h7v7M10 14 21 3M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5"/></svg></a><small class="domaine">esatic.ci</small>
           </div>
         </article>
       </div>
@@ -817,29 +837,39 @@ td.a-completer{display:table-cell}
       </div>
       <div class="grille-ecoles cascade">
         <article class="ecole verre revele">
-          <div class="visuel-ecole" style="--drapeau:#C1272D">
-            <span class="sigle-fond" aria-hidden="true">EC Casablanca</span>
-            <img src="images/ecole-ecc.jpg" alt="Campus École Centrale Casablanca" loading="lazy" onerror="this.remove()">
-            <span class="drapeau" title="Maroc"></span>
+          <div class="visuel-ecole">
+            <img src="images/ecole-ecc.png" alt="Logo Centrale Casablanca" loading="lazy">
+            <span class="drapeau" style="--drapeau:#C1272D" title="Maroc"></span>
           </div>
           <div class="corps-ecole">
             <span class="lieu"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>Casablanca, Maroc</span>
-            <h3>EC Casablanca</h3><p class="nom-long">École Centrale Casablanca</p>
-            <p>École d'ingénieurs généralistes du réseau Centrale, accessible notamment après la 2ᵉ année de classes préparatoires.</p>
+            <h3>Centrale Casablanca</h3><p class="nom-long">École Centrale Casablanca</p>
+            <p>École d'ingénieurs généralistes du réseau des Écoles Centrale. Admission notamment après la 2ᵉ année de classes préparatoires.</p>
             <a class="btn btn-or visite" href="https://centrale-casablanca.ma" target="_blank" rel="noopener">Visiter le site <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3h7v7M10 14 21 3M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5"/></svg></a><small class="domaine">centrale-casablanca.ma</small>
           </div>
         </article>
         <article class="ecole verre revele">
-          <div class="visuel-ecole" style="--drapeau:linear-gradient(90deg,#0055A4 0 33.3%,#fff 0 66.6%,#EF4135 0)">
-            <span class="sigle-fond" aria-hidden="true">EG@</span>
-            <img src="images/ecole-ega.jpg" alt="Campus EG@" loading="lazy" onerror="this.remove()">
-            <span class="drapeau" title="France"></span>
+          <div class="visuel-ecole">
+            <img src="images/ecole-x.png" alt="Logo École polytechnique" loading="lazy">
+            <span class="drapeau" style="--drapeau:linear-gradient(90deg,#0055A4 0 33.3%,#fff 0 66.6%,#EF4135 0)" title="France"></span>
           </div>
           <div class="corps-ecole">
-            <span class="lieu"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>France</span>
-            <h3>EG@</h3>
-            <p>École partenaire en France, accessible après les classes préparatoires de l'ESETEC.</p>
-            <span class="a-completer" style="display:block;border-radius:12px">Lien du site à fournir</span>
+            <span class="lieu"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>Palaiseau, France</span>
+            <h3>École polytechnique</h3><p class="nom-long">L'X</p>
+            <p>L'une des plus prestigieuses grandes écoles d'ingénieurs de France, accessible sur concours après les classes préparatoires.</p>
+            <a class="btn btn-or visite" href="https://www.polytechnique.edu/" target="_blank" rel="noopener">Visiter le site <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3h7v7M10 14 21 3M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5"/></svg></a><small class="domaine">polytechnique.edu</small>
+          </div>
+        </article>
+        <article class="ecole verre revele">
+          <div class="visuel-ecole">
+            <img src="images/ecole-ega.png" alt="Logo EG@" loading="lazy">
+            <span class="drapeau" style="--drapeau:linear-gradient(90deg,#0055A4 0 33.3%,#fff 0 66.6%,#EF4135 0)" title="France · Europe"></span>
+          </div>
+          <div class="corps-ecole">
+            <span class="lieu"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>Concours commun, France · Europe</span>
+            <h3>EG@</h3><p class="nom-long">Euro Graduation Access</p>
+            <p>Concours commun pour les étudiants d'Afrique francophone : une seule épreuve pour intégrer l'une des écoles d'ingénieurs membres en France et en Europe.</p>
+            <a class="btn btn-or visite" href="https://www.euro-graduation-access.org/concours-eg/" target="_blank" rel="noopener">Visiter le site <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3h7v7M10 14 21 3M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5"/></svg></a><small class="domaine">euro-graduation-access.org</small>
           </div>
         </article>
       </div>
