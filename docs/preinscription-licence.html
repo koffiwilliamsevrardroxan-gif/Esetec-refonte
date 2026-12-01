@@ -881,6 +881,24 @@ h1,h2,h3,h4,p,li,strong,small,a{overflow-wrap:break-word}
   .tableau-boite{position:relative}
   .tableau-boite::after{content:"⇆ Faites glisser le tableau";position:sticky;left:0;display:block;padding:8px 14px;font-size:12px;color:var(--or-fonce);background:#FFF8E6}
 }
+.entete-fiche{display:none}
+@media print{
+  @page{size:A4;margin:14mm}
+  body{background:#fff}
+  .autre-type,.coche,.ligne-or-haut,.retour-haut{display:none!important}
+  .pre-sec{padding:0!important}
+  .assistant{padding:0!important;border:0!important;max-width:none}
+  .entete-fiche{display:flex;align-items:center;gap:16px;padding-bottom:12px;margin-bottom:16px;border-bottom:3px solid #C9971C;text-align:left}
+  .entete-fiche strong{display:block;font:800 18px "Playfair Display",serif;color:#0F3D91}
+  .entete-fiche small{font-size:11px;color:#555}
+  .succes{padding:0!important;text-align:left}
+  .succes h3{font-size:16px;margin:0 0 6px}
+  .succes p{margin:0 0 6px;font-size:12px}
+  .recap{grid-template-columns:190px 1fr!important;margin-top:14px!important;font-size:12px}
+  .recap dt{border-bottom:1px solid #DDE3F0!important;padding:7px 12px!important}
+  .recap dd{padding:7px 12px!important}
+  .revele{opacity:1!important;transform:none!important}
+}
 </style>
 </head>
 <body>
@@ -956,13 +974,14 @@ h1,h2,h3,h4,p,li,strong,small,a{overflow-wrap:break-word}
           </div>
         </form>
         <div class="succes" id="succes-pre" hidden tabindex="-1">
+          <div class="entete-fiche"><img src="images/logo.png" alt="ESETEC" width="90" height="46"><div><strong>Fiche de pré-inscription – Licence professionnelle</strong><small>École Supérieure de l'Enseignement Technique et Commercial · Rentrée 2026-2027</small></div></div>
           <span class="coche"><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg></span>
           <h3>Votre demande a été envoyée !</h3>
           <p>Merci <strong id="p-nom"></strong>. Votre demande en <strong>Licence professionnelle</strong> a bien été envoyée à l'ESETEC.</p>
           <p class="dossier">N° de dossier : <strong id="p-num"></strong></p>
           <p class="note">Conservez ce numéro. Le service des inscriptions vous contactera au <strong id="p-tel"></strong>.</p>
           <div class="actions" style="justify-content:center">
-            <button class="btn btn-or" id="imprimer">Imprimer ma fiche</button>
+            <button class="btn btn-or" id="imprimer">Imprimer ma fiche (ou PDF)</button>
           </div>
           <dl class="recap" id="recap"></dl>
         </div>
