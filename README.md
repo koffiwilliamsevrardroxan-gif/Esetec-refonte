@@ -24,3 +24,10 @@ Maquette non officielle, réalisée en HTML, CSS et JavaScript, **sans framework
 - Photo d'accueil allégée : **3,4 Mo → 469 Ko**.
 - Adapté au mobile, accessible au clavier, animations désactivées si l'utilisateur le demande.
 - Animations : menu et blocs en cascade, titre mot par mot, machine à écrire, reflets dorés, diaporama.
+
+
+## Vidéo de présentation
+
+[▶ Regarder la vidéo (1 min 05)](presentation/Presentation-ESETEC-KOFFI-Williams-Evrard-Roxan.mp4) – présentation du projet par KOFFI Williams Evrard Roxan (IGL 3), avec voix off.
+
+Livrable complet (site + vidéo) : [`livrable/KOFFI-Williams-Evrard-Roxan.zip`](livrable/KOFFI-Williams-Evrard-Roxan.zip)
