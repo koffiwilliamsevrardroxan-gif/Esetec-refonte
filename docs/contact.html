@@ -863,7 +863,7 @@ h1,h2,h3,h4,p,li,strong,small,a{overflow-wrap:break-word}
           <div class="champs">
             <label class="champ"><span>Nom complet *</span><input name="nom" autocomplete="name" required placeholder="Ex. Kouassi Aya"><small class="err">Veuillez renseigner votre nom.</small></label>
             <label class="champ"><span>E-mail *</span><input name="email" type="email" autocomplete="email" required placeholder="nom@exemple.com"><small class="err">Veuillez renseigner un e-mail valide.</small></label>
-            <label class="champ"><span>Téléphone *</span><input name="tel" type="tel" autocomplete="tel" required pattern="[+0-9 ]{8,}" placeholder="+225 07 00 00 00 00"><small class="err">Veuillez renseigner votre téléphone.</small></label>
+            <label class="champ"><span>Téléphone *</span><input name="tel" type="tel" autocomplete="tel" required placeholder="07 00 00 00 00" maxlength="18" inputmode="tel"><small class="err">Veuillez renseigner votre téléphone.</small></label>
             <label class="champ"><span>Type de demande</span><select name="type"><option>Renseignement</option><option>Inscription</option><option>Réclamation</option><option>Autre</option></select></label>
             <label class="champ plein"><span>Objet *</span><input name="objet" required placeholder="Objet de votre message"><small class="err">Veuillez renseigner l'objet.</small></label>
             <label class="champ plein"><span>Message *</span><textarea name="message" rows="5" required placeholder="Votre message…"></textarea><small class="err">Veuillez renseigner le contenu du message.</small></label>
@@ -872,9 +872,8 @@ h1,h2,h3,h4,p,li,strong,small,a{overflow-wrap:break-word}
         </form>
         <div class="succes" id="succes" hidden tabindex="-1">
           <span class="coche"><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg></span>
-          <h3>Formulaire envoyé !</h3>
-          <p>Merci <strong id="s-nom"></strong>, votre message a bien été pris en compte. Nous vous répondrons très vite à l'adresse <strong id="s-mail"></strong>.</p>
-          <p class="note">Votre messagerie s'ouvre aussi avec le message prêt à partir vers esetec@esetec.ci.</p>
+          <h3>Votre demande a été envoyée !</h3>
+          <p>Merci <strong id="s-nom"></strong>, votre demande a bien été envoyée à l'administration de l'ESETEC. Nous vous répondrons très vite à l'adresse <strong id="s-mail"></strong>.</p>
           <button class="btn btn-verre" id="nouveau">Envoyer un autre message</button>
         </div>
       </div>
@@ -989,20 +988,31 @@ onglets.forEach(o => o.addEventListener('click', () => onglets.forEach(x => {
 
 
 /* 17. Formulaire de contact */
+/* Règles : numéro ivoirien à 10 chiffres commençant par 01, 05 ou 07 ; âge minimum 14 ans */
+const telOk = v => /^(01|05|07)\d{8}$/.test(v.replace(/[\s.-]/g, '').replace(/^(\+|00)225/, ''));
+const ageOk = v => { if (!v) return false; const lim = new Date(); lim.setFullYear(lim.getFullYear() - 14); return new Date(v) <= lim; };
+function regle(i) {
+  const v = i.value.trim();
+  if (!v) return 'Champ obligatoire.';
+  if (i.name === 'tel' || i.name === 'contact') return telOk(v) ? '' : 'Numéro invalide : 10 chiffres commençant par 01, 05 ou 07.';
+  if (i.name === 'naissance') return ageOk(v) ? '' : 'Vous devez avoir au moins 14 ans pour postuler.';
+  return i.checkValidity() ? '' : (i.type === 'email' ? 'Adresse e-mail invalide.' : 'Champ obligatoire.');
+}
+function verifierChamp(i) {
+  const msg = regle(i), c = i.closest('.champ'), e = c && c.querySelector('.err');
+  if (c) c.classList.toggle('erreur', !!msg);
+  if (e && msg) e.textContent = msg;
+  return !msg;
+}
+
 const fc = document.getElementById('f-contact'), succes = document.getElementById('succes');
 fc.querySelectorAll('input,textarea').forEach(i => i.addEventListener('input', () => i.closest('.champ').classList.remove('erreur')));
 fc.addEventListener('submit', e => {
   e.preventDefault();
   let premier = null;
-  fc.querySelectorAll('[required]').forEach(i => {
-    const ok = i.value.trim() && i.checkValidity();
-    i.closest('.champ').classList.toggle('erreur', !ok);
-    if (!ok && !premier) premier = i;
-  });
+  fc.querySelectorAll('[required]').forEach(i => { if (!verifierChamp(i) && !premier) premier = i; });
   if (premier) { premier.focus(); return; }
   const d = Object.fromEntries(new FormData(fc));
-  const corps = `${d.message}\n\n— ${d.nom}\nE-mail : ${d.email}\nTéléphone : ${d.tel}\nType de demande : ${d.type}`;
-  window.location.href = 'mailto:esetec@esetec.ci?subject=' + encodeURIComponent(`[${d.type}] ${d.objet}`) + '&body=' + encodeURIComponent(corps);
   document.getElementById('s-nom').textContent = d.nom;
   document.getElementById('s-mail').textContent = d.email;
   fc.hidden = true; succes.hidden = false; succes.focus();

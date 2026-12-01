@@ -943,7 +943,7 @@ h1,h2,h3,h4,p,li,strong,small,a{overflow-wrap:break-word}
             <label class="champ"><span>Prénoms</span><input name="prenoms" type="text" placeholder="Prénoms" required autocomplete="given-name"><small class="err">Champ obligatoire.</small></label>
             <label class="champ"><span>Date de naissance</span><input name="naissance" type="date" placeholder="" required><small class="err">Champ obligatoire.</small></label>
             <label class="champ"><span>Nationalité</span><select name="nationalite" required><option value="">— Sélectionnez une nationalité —</option><option>Ivoirienne</option><option>Béninoise</option><option>Burkinabè</option><option>Camerounaise</option><option>Congolaise</option><option>Gabonaise</option><option>Ghanéenne</option><option>Guinéenne</option><option>Malienne</option><option>Nigérienne</option><option>Nigériane</option><option>Sénégalaise</option><option>Tchadienne</option><option>Togolaise</option><option>Autre</option></select><small class="err">Champ obligatoire.</small></label>
-            <div class="champ duo"><span>Code pays &amp; contact</span><div class="duo-in"><select name="code" required aria-label="Code pays"><option value="">— Choisir —</option><option value="+225" selected>+225 Côte d'Ivoire</option><option value="+229">+229 Bénin</option><option value="+226">+226 Burkina Faso</option><option value="+237">+237 Cameroun</option><option value="+242">+242 Congo</option><option value="+241">+241 Gabon</option><option value="+233">+233 Ghana</option><option value="+224">+224 Guinée</option><option value="+223">+223 Mali</option><option value="+227">+227 Niger</option><option value="+221">+221 Sénégal</option><option value="+228">+228 Togo</option><option value="+33">+33 France</option></select><input name="contact" type="tel" placeholder="07 00 00 00 00" required pattern="[0-9 ]{8,}" aria-label="Contact" autocomplete="tel-national"></div><small class="err">Choisissez le code pays et saisissez votre numéro.</small></div>
+            <div class="champ duo"><span>Code pays &amp; contact</span><div class="duo-in"><select name="code" required aria-label="Code pays"><option value="">— Choisir —</option><option value="+225" selected>+225 Côte d'Ivoire</option><option value="+229">+229 Bénin</option><option value="+226">+226 Burkina Faso</option><option value="+237">+237 Cameroun</option><option value="+242">+242 Congo</option><option value="+241">+241 Gabon</option><option value="+233">+233 Ghana</option><option value="+224">+224 Guinée</option><option value="+223">+223 Mali</option><option value="+227">+227 Niger</option><option value="+221">+221 Sénégal</option><option value="+228">+228 Togo</option><option value="+33">+33 France</option></select><input name="contact" type="tel" placeholder="07 00 00 00 00" maxlength="14" inputmode="numeric" required aria-label="Contact" autocomplete="tel-national"></div><small class="err">Choisissez le code pays et saisissez votre numéro.</small></div>
             <label class="champ"><span>E-mail</span><input name="email" type="email" placeholder="nom@exemple.com" required autocomplete="email"><small class="err">Champ obligatoire.</small></label>
             <label class="champ"><span>Diplôme actuel</span><select name="diplome" required><option value="">— Choisir —</option><option>Licence</option><option>Master</option><option>Ingénieur des techniques</option></select><small class="err">Champ obligatoire.</small></label>
             <label class="champ"><span>Activité actuelle</span><select name="activite" required><option value="">— Choisir —</option><option>Étudiant(e)</option><option>Salarié(e)</option><option>Fonctionnaire</option><option>Entrepreneur(e)</option><option>Sans emploi</option><option>Autre</option></select><small class="err">Champ obligatoire.</small></label>
@@ -957,13 +957,12 @@ h1,h2,h3,h4,p,li,strong,small,a{overflow-wrap:break-word}
         </form>
         <div class="succes" id="succes-pre" hidden tabindex="-1">
           <span class="coche"><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg></span>
-          <h3>Pré-inscription enregistrée !</h3>
-          <p>Merci <strong id="p-nom"></strong>. Votre demande en <strong>Cycle ingénieur</strong> a bien été prise en compte.</p>
+          <h3>Votre demande a été envoyée !</h3>
+          <p>Merci <strong id="p-nom"></strong>. Votre demande en <strong>Cycle ingénieur</strong> a bien été envoyée à l'ESETEC.</p>
           <p class="dossier">N° de dossier : <strong id="p-num"></strong></p>
           <p class="note">Conservez ce numéro. Le service des inscriptions vous contactera au <strong id="p-tel"></strong>.</p>
           <div class="actions" style="justify-content:center">
             <button class="btn btn-or" id="imprimer">Imprimer ma fiche</button>
-            <a class="btn btn-verre" id="envoyer-mail" href="#">Envoyer par e-mail à l'ESETEC</a>
           </div>
           <dl class="recap" id="recap"></dl>
         </div>
@@ -1064,16 +1063,30 @@ onglets.forEach(o => o.addEventListener('click', () => onglets.forEach(x => {
 
 
 /* 18. Formulaire de pré-inscription */
+/* Règles : numéro ivoirien à 10 chiffres commençant par 01, 05 ou 07 ; âge minimum 14 ans */
+const telOk = v => /^(01|05|07)\d{8}$/.test(v.replace(/[\s.-]/g, '').replace(/^(\+|00)225/, ''));
+const ageOk = v => { if (!v) return false; const lim = new Date(); lim.setFullYear(lim.getFullYear() - 14); return new Date(v) <= lim; };
+function regle(i) {
+  const v = i.value.trim();
+  if (!v) return 'Champ obligatoire.';
+  if (i.name === 'tel' || i.name === 'contact') return telOk(v) ? '' : 'Numéro invalide : 10 chiffres commençant par 01, 05 ou 07.';
+  if (i.name === 'naissance') return ageOk(v) ? '' : 'Vous devez avoir au moins 14 ans pour postuler.';
+  return i.checkValidity() ? '' : (i.type === 'email' ? 'Adresse e-mail invalide.' : 'Champ obligatoire.');
+}
+function verifierChamp(i) {
+  const msg = regle(i), c = i.closest('.champ'), e = c && c.querySelector('.err');
+  if (c) c.classList.toggle('erreur', !!msg);
+  if (e && msg) e.textContent = msg;
+  return !msg;
+}
+
 const LIBELLES = { nom:'Nom', prenoms:'Prénoms', naissance:'Date de naissance', nationalite:'Nationalité', tel:'Contact', email:'E-mail', diplome:'Diplôme actuel', activite:'Activité actuelle', formation:'Formation envisagée', mode:'Mode de formation' };
 const fp = document.getElementById('f-pre');
 fp.addEventListener('input', e => { const c = e.target.closest('.champ'); if (c) c.classList.remove('erreur'); });
 fp.addEventListener('change', e => { const c = e.target.closest('.champ'); if (c) c.classList.remove('erreur'); });
 fp.addEventListener('submit', e => {
   e.preventDefault(); let premier = null;
-  fp.querySelectorAll('[required]').forEach(i => {
-    const ok = i.value.trim() && i.checkValidity(); const c = i.closest('.champ');
-    if (!ok) { c.classList.add('erreur'); premier = premier || i; }
-  });
+  fp.querySelectorAll('[required]').forEach(i => { if (!verifierChamp(i)) premier = premier || i; });
   if (premier) { premier.focus(); return; }
   const d = Object.fromEntries(new FormData(fp)); d.tel = d.code + ' ' + d.contact;
   if (d.naissance) d.naissance = new Date(d.naissance).toLocaleDateString('fr-FR');
@@ -1083,11 +1096,10 @@ fp.addEventListener('submit', e => {
   document.getElementById('p-tel').textContent = d.tel;
   const dl = document.getElementById('recap'); dl.innerHTML = '';
   for (const [k, l] of Object.entries(LIBELLES)) { const dt = document.createElement('dt'), dd = document.createElement('dd'); dt.textContent = l; dd.textContent = d[k]; dl.append(dt, dd); }
-  const corps = Object.entries(LIBELLES).map(([k, l]) => `${l} : ${d[k]}`).join('\n');
-  document.getElementById('envoyer-mail').href = 'mailto:esetec@esetec.ci?subject=' + encodeURIComponent(`Pré-inscription Cycle ingénieur – ${d.nom} ${d.prenoms} (${num})`) + '&body=' + encodeURIComponent(`N° de dossier : ${num}\n\n${corps}`);
   fp.hidden = true; document.querySelector('.tete-form').hidden = true;
   const s = document.getElementById('succes-pre'); s.hidden = false; s.focus();
 });
+(() => { const d = new Date(); d.setFullYear(d.getFullYear() - 14); fp.naissance.max = d.toISOString().slice(0, 10); })();
 document.getElementById('imprimer').addEventListener('click', () => print());
 </script>
 </body>

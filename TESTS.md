@@ -33,8 +33,10 @@ Adresse du site : https://koffiwilliamsevrardroxan-gif.github.io/Esetec-refonte/
 - [ ] Concours : chaque « Visiter le site » ouvre le site de l'école
 - [ ] Médiathèque : les filtres trient les articles ; « Lire la suite » ouvre l'article
 - [ ] Contact : l'e-mail ouvre la messagerie, les numéros lancent l'appel (sur téléphone), l'itinéraire ouvre Google Maps
-- [ ] Contact : formulaire vide → champs en rouge ; formulaire rempli → « Formulaire envoyé ! »
-- [ ] Pré-inscription : chaque carte ouvre son formulaire ; « Enregistrer » affiche le n° de dossier
+- [ ] Contact : formulaire vide → champs en rouge ; formulaire rempli → « Votre demande a été envoyée ! »
+- [ ] Téléphone (contact et pré-inscription) : refusé s'il n'a pas 10 chiffres ou ne commence pas par 01, 05 ou 07
+- [ ] Pré-inscription : refusée si la personne a moins de 14 ans
+- [ ] Pré-inscription : chaque carte ouvre son formulaire ; « Enregistrer » affiche « Votre demande a été envoyée ! » et le n° de dossier
 - [ ] Candidature prépas : « Envoyer sur WhatsApp » ouvre WhatsApp avec le message
 - [ ] Les PDF (flyer, paiements) s'ouvrent
 - [ ] Pied de page : Facebook, TikTok et X ouvrent les bonnes pages
