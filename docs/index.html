@@ -486,6 +486,47 @@ body{background:#fff}
 .equipements span:hover svg{color:var(--or-vif)}
 @media (max-width:880px){.etape{margin-top:36px}}
 @media (max-width:600px){.chambre.vedette{transform:none}}
+/* =====================================================================
+   VIDÉOS & TÉMOIGNAGES
+   ===================================================================== */
+.grille-videos{display:grid;grid-template-columns:1.6fr 1fr;gap:28px;align-items:start}
+.video-bloc{margin:0}
+.video-bloc figcaption{margin-top:14px}
+.video-bloc figcaption strong{display:block;font:700 20px "Playfair Display",serif;color:var(--primaire)}
+.video-bloc figcaption small{color:var(--texte-doux,#5B6478)}
+.video-carte{position:relative;display:block;width:100%;padding:0;border:6px solid #fff;border-radius:22px;overflow:hidden;cursor:pointer;background:#0B1F4D;aspect-ratio:16/9;box-shadow:0 24px 50px rgba(15,40,90,.18);transition:transform .4s,box-shadow .4s}
+.video-carte.portrait{aspect-ratio:4/5}
+.video-carte img{width:100%;height:100%;object-fit:cover;transition:transform .8s,filter .4s}
+.video-carte::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(6,20,50,.55))}
+.video-carte:hover{transform:translateY(-6px);box-shadow:0 34px 64px rgba(15,40,90,.25)}
+.video-carte:hover img{transform:scale(1.06)}
+.video-carte:focus-visible{outline:3px solid var(--or);outline-offset:3px}
+.video-carte::before,.temoin .video-carte::before{content:"";position:absolute;inset:10px;border-radius:14px;border:1px solid rgba(243,220,140,.55);z-index:2;pointer-events:none}
+.lecture-btn{position:absolute;left:50%;top:50%;z-index:3;width:78px;height:78px;margin:-39px 0 0 -39px;border-radius:50%;display:grid;place-items:center;color:#2A1D02;background:var(--or-degrade);background-size:200% 100%;box-shadow:0 0 0 8px rgba(255,255,255,.25),0 14px 30px rgba(0,0,0,.35);transition:transform .35s}
+.lecture-btn svg{margin-left:4px}
+.video-carte:hover .lecture-btn{transform:scale(1.12)}
+.lecture-btn::after{content:"";position:absolute;inset:-8px;border-radius:50%;border:2px solid rgba(243,220,140,.7);animation:onde 2.2s ease-out infinite}
+@keyframes onde{from{transform:scale(1);opacity:1}to{transform:scale(1.5);opacity:0}}
+.duree{position:absolute;right:16px;bottom:14px;z-index:3;font:700 13px Inter,sans-serif;color:#fff;padding:4px 10px;border-radius:8px;background:rgba(6,20,50,.7)}
+.temoignages{background:linear-gradient(180deg,#F4F7FE,#fff)}
+.grille-temoins{display:grid;grid-template-columns:repeat(2,minmax(0,420px));justify-content:center;gap:36px}
+.temoin{border-radius:26px;background:#fff;padding:14px 14px 24px;box-shadow:0 24px 54px rgba(15,40,90,.12)}
+.temoin .video-carte{border-width:0;border-radius:18px;box-shadow:none}
+.temoin .video-carte:hover{transform:none}
+.temoin-txt{padding:20px 12px 0;text-align:center}
+.badge-reussite{display:inline-block;font:700 13px Inter,sans-serif;padding:7px 14px;border-radius:999px;background:var(--or-degrade);color:#2A1D02;box-shadow:0 8px 18px rgba(201,151,28,.3)}
+.temoin h3{margin:14px 0 4px;font:800 22px "Playfair Display",serif;color:var(--primaire)}
+.temoin p{margin:0;color:var(--texte-doux,#5B6478)}
+.lecteur{margin:auto;padding:0;border:0;width:min(960px,calc(100% - 32px));background:#000;border-radius:18px;overflow:visible;box-shadow:0 40px 100px rgba(0,0,0,.6)}
+.lecteur::backdrop{background:rgba(6,15,40,.85);backdrop-filter:blur(4px)}
+.lecteur[open]{animation:apparait .35s ease}
+.lecteur video{display:block;width:100%;max-height:80vh;border-radius:18px;background:#000}
+.titre-video{position:absolute;left:0;bottom:calc(100% + 10px);margin:0;color:#fff;font:700 18px "Playfair Display",serif}
+.fermer-video{position:absolute;right:0;bottom:calc(100% + 8px);width:40px;height:40px;border-radius:50%;border:0;background:#fff;color:var(--primaire);font-size:18px;cursor:pointer}
+.fermer-video:hover{background:var(--or);color:#2A1D02}
+@media (max-width:900px){.grille-videos{grid-template-columns:1fr}.grille-temoins{grid-template-columns:minmax(0,420px)}}
+@media (prefers-reduced-motion:reduce){.lecture-btn::after{animation:none}}
+@keyframes apparait{from{opacity:0;transform:translateY(12px)}}
 </style>
 </head>
 <body>
@@ -579,6 +620,26 @@ body{background:#fff}
       </a>
     </div>
   </div>
+
+  <section class="videos-esetec" id="videos">
+    <div class="conteneur">
+      <div class="titre-section centre revele">
+        <span class="etiquette">L'ESETEC en vidéo</span>
+        <h2>Découvrez l'école en <em class="dore">images</em></h2>
+        <p>Le campus, les cours, la vie étudiante… et le mot de notre Directeur Général.</p>
+      </div>
+      <div class="grille-videos">
+        <figure class="video-bloc principale revele">
+          <button class="video-carte" data-video="videos/presentation-esetec.mp4" data-titre="Film de présentation de l'ESETEC" aria-label="Lire la vidéo : Film de présentation de l'ESETEC (0:53)"><img src="images/video-presentation-esetec.jpg" alt="" loading="lazy"><span class="lecture-btn" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span><span class="duree">0:53</span></button>
+          <figcaption><strong>Film de présentation</strong><small>Le campus, les salles de cours et nos étudiants</small></figcaption>
+        </figure>
+        <figure class="video-bloc revele">
+          <button class="video-carte" data-video="videos/mot-du-dg.mp4" data-titre="Le mot du Directeur Général" aria-label="Lire la vidéo : Le mot du Directeur Général (0:47)"><img src="images/video-mot-du-dg.jpg" alt="" loading="lazy"><span class="lecture-btn" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span><span class="duree">0:47</span></button>
+          <figcaption><strong>Le mot du Directeur Général</strong><small>Pr GBAHA Prosper</small></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
 
   <section class="formations" id="formations">
     <div class="conteneur">
@@ -758,6 +819,40 @@ body{background:#fff}
     </div>
   </section>
 
+  <section class="temoignages" id="temoignages">
+    <div class="conteneur">
+      <div class="titre-section centre revele">
+        <span class="etiquette">Ils témoignent</span>
+        <h2>Nos élèves racontent leur <em class="dore">réussite</em></h2>
+        <p>Deux parcours, deux grandes écoles : l'excellence se construit à l'ESETEC.</p>
+      </div>
+      <div class="grille-temoins cascade">
+        <article class="temoin verre revele">
+          <button class="video-carte portrait" data-video="videos/temoignage-meledje.mp4" data-titre="Témoignage de MELEDJE Elmira Lyne-Angela" aria-label="Lire la vidéo : Témoignage de MELEDJE Elmira Lyne-Angela (0:57)"><img src="images/video-temoignage-meledje.jpg" alt="" loading="lazy"><span class="lecture-btn" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span><span class="duree">0:57</span></button>
+          <div class="temoin-txt">
+            <span class="badge-reussite">★ Admise à l'INP-HB</span>
+            <h3>MELEDJE Elmira Lyne-Angela</h3>
+            <p>Classes préparatoires · MPSI / MP</p>
+          </div>
+        </article>
+        <article class="temoin verre revele">
+          <button class="video-carte portrait" data-video="videos/temoignage-ehouman.mp4" data-titre="Témoignage de EHOUMAN Lauraine" aria-label="Lire la vidéo : Témoignage de EHOUMAN Lauraine (2:05)"><img src="images/video-temoignage-ehouman.jpg" alt="" loading="lazy"><span class="lecture-btn" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span><span class="duree">2:05</span></button>
+          <div class="temoin-txt">
+            <span class="badge-reussite">★ Admise via le concours EG@</span>
+            <h3>EHOUMAN Lauraine</h3>
+            <p>Classes préparatoires</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <dialog class="lecteur" id="lecteur" aria-label="Lecteur vidéo">
+    <button class="fermer-video" aria-label="Fermer la vidéo">✕</button>
+    <p class="titre-video" id="titre-video"></p>
+    <video id="video-lue" controls playsinline preload="none"></video>
+  </dialog>
+
   <div class="appel">
     <div class="conteneur">
       <div class="boite verre revele">
@@ -895,6 +990,18 @@ burger.addEventListener('click', () => { const o = nav.classList.toggle('ouvert'
 document.querySelectorAll('.menu-btn').forEach(b => b.addEventListener('click', () => { const o = b.parentElement.classList.toggle('ouvert'); b.setAttribute('aria-expanded', o); }));
 nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => { nav.classList.remove('ouvert'); burger.setAttribute('aria-expanded', false); }));
 document.addEventListener('click', e => { if (!e.target.closest('.deroulant')) document.querySelectorAll('.deroulant.ouvert').forEach(d => { d.classList.remove('ouvert'); d.querySelector('.menu-btn').setAttribute('aria-expanded', false); }); });
+
+/* 12. Vidéos : lecture dans une fenêtre */
+const lecteur = document.getElementById('lecteur'), videoLue = document.getElementById('video-lue');
+document.querySelectorAll('.video-carte').forEach(c => c.addEventListener('click', () => {
+  videoLue.src = c.dataset.video; videoLue.poster = c.querySelector('img').src;
+  document.getElementById('titre-video').textContent = c.dataset.titre;
+  lecteur.showModal(); videoLue.play().catch(() => {});
+}));
+const fermerVideo = () => lecteur.close();
+lecteur.querySelector('.fermer-video').addEventListener('click', fermerVideo);
+lecteur.addEventListener('click', e => { if (e.target === lecteur) fermerVideo(); });
+lecteur.addEventListener('close', () => { videoLue.pause(); videoLue.removeAttribute('src'); videoLue.load(); });
 </script>
 </body>
 </html>
