@@ -984,7 +984,6 @@ onglets.forEach(o => o.addEventListener('click', () => onglets.forEach(x => {
 
 
 /* 15. Connexion (maquette : aucune donnée n'est envoyée) */
-const PLATEFORME = 'https://esetec.online/login/index.php';
 const vues = document.querySelectorAll('.vue');
 document.querySelectorAll('[data-vue]').forEach(l => l.addEventListener('click', e => {
   e.preventDefault(); vues.forEach(v => v.hidden = v.id !== l.dataset.vue);
@@ -1005,13 +1004,13 @@ document.getElementById('f-connexion').addEventListener('submit', e => {
   e.preventDefault(); const f = e.target, m = f.querySelector('.message');
   if (!verifier(f)) return annoncer(m, 'Veuillez renseigner votre identifiant et votre mot de passe.', true);
   f.reset();
-  annoncer(m, `Maquette de démonstration : vos informations ne sont pas envoyées.<br>Connectez-vous sur <a href="${PLATEFORME}">la plateforme officielle</a>.`);
+  annoncer(m, `Maquette de démonstration : vos informations ne sont pas envoyées.<br>Connectez-vous sur la plateforme officielle de l'école.`);
 });
 document.querySelectorAll('.bloc-recup').forEach(f => f.addEventListener('submit', e => {
   e.preventDefault(); const m = document.querySelector('#f-oubli .message');
   if (!verifier(f)) return annoncer(m, f.querySelector('[type=email]') ? 'Veuillez saisir une adresse courriel valide.' : "Veuillez saisir votre nom d'utilisateur.", true);
   f.reset();
-  annoncer(m, `Si un compte correspond, un message de réinitialisation sera envoyé.<br><small>(Maquette : rien n'est envoyé. Utilisez <a href="https://esetec.online/login/forgot_password.php">la plateforme officielle</a>.)</small>`);
+  annoncer(m, `Si un compte correspond, un message de réinitialisation sera envoyé.<br><small>(Maquette : rien n'est envoyé. Utilisez la plateforme officielle de l'école.)</small>`);
 }));
 document.querySelectorAll('.saisie input').forEach(i => i.addEventListener('input', () => i.classList.remove('erreur')));
 </script>

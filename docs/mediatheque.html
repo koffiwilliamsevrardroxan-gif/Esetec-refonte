@@ -1080,6 +1080,7 @@ document.querySelectorAll('[data-ouvrir]').forEach(b => b.addEventListener('clic
   zone.replaceChildren(document.getElementById('art-' + b.dataset.ouvrir).content.cloneNode(true));
   dlg.showModal(); dlg.scrollTop = 0;
 }));
+const h = location.hash.match(/^#art-(.+)$/); if (h && document.getElementById('art-' + h[1])) { const b = document.querySelector(`[data-ouvrir="${h[1]}"]`); if (b) b.click(); }
 dlg.querySelector('.fermer').addEventListener('click', () => dlg.close());
 dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
 </script>
